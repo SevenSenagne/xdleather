@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-server/
+data/auth.json
+data/uploads/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+XD LEATHER/

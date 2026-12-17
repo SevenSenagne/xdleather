@@ -1,0 +1,478 @@
+{
+  "products": [
+    {
+      "id": "thandiwe-bucket",
+      "name": "Thandiwe Ring Tote",
+      "subtitle": "Chicago Green • Brass Hardware",
+      "category": "Bags",
+      "price": 1650,
+      "priceDisplay": "R1650",
+      "image": "/assets/hero-thandiwe-bag.jpg",
+      "gallery": [
+        "/assets/hero-thandiwe-bag.jpg",
+        "/assets/product-thandiwe-lifestyle.jpg"
+      ],
+      "description": "Stop settling for structured bags that peel after one season. The Thandiwe Ring Tote is sculpted from full-grain South African hide in Chicago Green with solid twin brass rings so you carry your day with effortless authority.",
+      "leatherNotes": "Full-grain cowhide, antique brass hardware, raw burnished interior.",
+      "dimensions": "28cm H × 26cm W × 14cm D",
+      "colorways": [
+        "Chicago Green",
+        "Classic Black",
+        "Saddle Tan"
+      ],
+      "badge": "Studio Edition",
+      "stock": 7,
+      "status": "active",
+      "views": 295,
+      "addToCarts": 52,
+      "purchases": 16,
+      "revenue": 26400
+    },
+    {
+      "id": "cardholder-duo",
+      "name": "2-Slot Pocket Cardholder",
+      "subtitle": "Full-Grain Snap Wallet",
+      "category": "Small Goods",
+      "price": 420,
+      "priceDisplay": "R420",
+      "image": "/assets/hero-cardholders.jpg",
+      "description": "Bulky wallets weigh down tailored pockets. Our 2-Slot Pocket Cardholder slips cleanly out of sight while securing your daily cards and folded notes behind a solid brass snap and hand-stitched seams.",
+      "leatherNotes": "Pebbled and smooth full-grain South African hides with signature XD brass plate.",
+      "dimensions": "10.5cm × 7.5cm × 1.5cm",
+      "colorways": [
+        "Olive Moss",
+        "Espresso",
+        "Crimson Red",
+        "Caramel",
+        "Slate Blue"
+      ],
+      "badge": "Everyday Essential",
+      "stock": 18,
+      "status": "active",
+      "views": 310,
+      "addToCarts": 74,
+      "purchases": 34,
+      "revenue": 14280
+    },
+    {
+      "id": "heritage-journal-cover",
+      "name": "Personalised A5 Journal Cover",
+      "subtitle": "Saddle Tan • Refillable",
+      "category": "Stationery",
+      "price": 590,
+      "priceDisplay": "R590",
+      "image": "/assets/hero-journal-cover.jpg",
+      "gallery": [
+        "/assets/hero-journal-cover.jpg",
+        "/assets/bundle-julile-bible.jpg"
+      ],
+      "description": "Your best thinking deserves better than frayed cardboard covers. Wrap your A5 journals, Bibles, and diaries in rich vegetable-tanned leather cut to protect the pages that shape your life for decades.",
+      "leatherNotes": "Warm saddle-tan hide with perimeter lock-stitching and antique brass emblem.",
+      "dimensions": "22cm × 16cm (Fits standard A5)",
+      "colorways": [
+        "Saddle Tan",
+        "Chestnut",
+        "Classic Black"
+      ],
+      "badge": "Bespoke Monogramming",
+      "stock": 11,
+      "status": "active",
+      "views": 215,
+      "addToCarts": 43,
+      "purchases": 18,
+      "revenue": 10620
+    },
+    {
+      "id": "artisan-watch-straps",
+      "name": "Handcrafted Watch Straps",
+      "subtitle": "Chestnut, Sage & Ochre",
+      "category": "Small Goods",
+      "price": 480,
+      "priceDisplay": "R480",
+      "image": "/assets/hero-watch-straps.jpg",
+      "description": "A worn factory strap holds back a meaningful timepiece. Upgrade your watch with hand-skived, saddle-stitched South African leather straps fitted with brushed steel or matte black buckles.",
+      "leatherNotes": "Vegetable-tanned strap leather with waxed linen contrast stitching.",
+      "dimensions": "18mm / 20mm / 22mm lug widths",
+      "colorways": [
+        "Espresso Brown",
+        "Forest Sage",
+        "Honey Ochre"
+      ],
+      "badge": "Precision Fit",
+      "stock": 14,
+      "status": "active",
+      "views": 190,
+      "addToCarts": 34,
+      "purchases": 12,
+      "revenue": 5760
+    },
+    {
+      "id": "literary-bookmarks",
+      "name": "Debossed Leather Bookmarks",
+      "subtitle": "Curated Collector Set",
+      "category": "Stationery",
+      "price": 160,
+      "priceDisplay": "R160",
+      "image": "/assets/hero-bookmarks.jpg",
+      "description": "Books hold stories and pages hold pauses. Keep your place without creasing a corner using hand-cut full-grain leather bookmarks finished with knotted hide ties and blind-debossed phrases.",
+      "leatherNotes": "Off-cut full-grain hides finished with hand-knotted leather cords.",
+      "dimensions": "18cm × 3cm",
+      "colorways": [
+        "Classic Black",
+        "Chicago Green",
+        "Crimson",
+        "Ochre",
+        "Cognac"
+      ],
+      "badge": "Collector Gift",
+      "stock": 28,
+      "status": "active",
+      "views": 242,
+      "addToCarts": 68,
+      "purchases": 41,
+      "revenue": 6560
+    },
+    {
+      "id": "fikile-crossbody",
+      "name": "Fikile",
+      "subtitle": "Qaqamb’Ekoneni Collection",
+      "category": "Bags",
+      "price": 1650,
+      "priceDisplay": "R1650",
+      "image": "/assets/fikile-polaroid.jpg",
+      "gallery": [
+        "/assets/fikile-polaroid.jpg"
+      ],
+      "description": "Clean lines, structured balance, and unmistakable full-grain texture. The Fikile was designed to carry your daily essentials without losing its poise, transitioning effortlessly from morning meetings to evening dinners.",
+      "leatherNotes": "Hand-cut full-grain hide with signature suede tassel, detachable chain accent, and XD Leather nameplate.",
+      "dimensions": "24cm W × 19cm H × 8cm D • Adjustable crossbody strap",
+      "colorways": [
+        "Classic Black",
+        "Arrived Coral Red",
+        "Chestnut Brown"
+      ],
+      "badge": "Client Favorite",
+      "stock": 9,
+      "status": "active",
+      "views": 412,
+      "addToCarts": 84,
+      "purchases": 27,
+      "revenue": 44550
+    },
+    {
+      "id": "mmathapelo-tote",
+      "name": "Mmathapelo Vintage Tote",
+      "subtitle": "Two-Tone Black & Cognac",
+      "category": "Bags",
+      "price": 1850,
+      "priceDisplay": "R1850",
+      "image": "/assets/product-mmathapelo.jpg",
+      "description": "Named \"Mother of Prayer,\" this vintage-inspired structured handbag pairs supple black leather with contrast saddle-stitched cognac straps and removable crossbody hardware so your essentials stay poised all week.",
+      "leatherNotes": "Full-grain black body with vegetable-tanned cognac harness handles.",
+      "dimensions": "31cm W × 25cm H × 12cm D",
+      "colorways": [
+        "Black & Cognac",
+        "All Chestnut"
+      ],
+      "stock": 4,
+      "status": "active",
+      "views": 176,
+      "addToCarts": 29,
+      "purchases": 9,
+      "revenue": 16650
+    },
+    {
+      "id": "executive-laptop-brief",
+      "name": "Heritage Laptop Briefcase",
+      "subtitle": "15\" & 16\" Padded Carry",
+      "category": "Travel",
+      "price": 1950,
+      "priceDisplay": "R1950",
+      "image": "/assets/product-laptop-bag.jpg",
+      "description": "Your laptop deserves genuine protection without sacrificing presence. Our handcrafted full-grain brief features solid brass D-ring strap mounts, a front slip pocket, and padded interior structure.",
+      "leatherNotes": "Aged cognac full-grain hide with solid brass hardware.",
+      "dimensions": "40cm W × 29cm H × 7cm D",
+      "colorways": [
+        "Warm Cognac",
+        "Classic Black"
+      ],
+      "stock": 5,
+      "status": "active",
+      "views": 188,
+      "addToCarts": 31,
+      "purchases": 11,
+      "revenue": 21450
+    },
+    {
+      "id": "everyday-wrist-clutch",
+      "name": "Envelope Wrist Clutch",
+      "subtitle": "Chicago Green • Detachable Strap",
+      "category": "Bags",
+      "price": 780,
+      "priceDisplay": "R780",
+      "image": "/assets/product-wrist-clutch.jpg",
+      "description": "Carry only what matters with zero clutter. Our Envelope Wrist Clutch secures your phone, cards, and keys behind a solid brass snap and detachable hand-stitched wrist loop.",
+      "leatherNotes": "Smooth matte olive hide with antique brass swivel clasp.",
+      "dimensions": "23cm W × 15cm H",
+      "colorways": [
+        "Chicago Green",
+        "Classic Black",
+        "Tan"
+      ],
+      "stock": 10,
+      "status": "active",
+      "views": 154,
+      "addToCarts": 28,
+      "purchases": 10,
+      "revenue": 7800
+    },
+    {
+      "id": "round-sculptural-bag",
+      "name": "Qaqamba Round Crossbody",
+      "subtitle": "Architectural Silhouette",
+      "category": "Bags",
+      "price": 1450,
+      "priceDisplay": "R1450",
+      "image": "/assets/product-round-bag.jpg",
+      "description": "Stand apart from mass-produced shapes. The Qaqamba Round Crossbody pairs a clean circular silhouette with reinforced piping and effortless sling proportions.",
+      "leatherNotes": "Structured South African cowhide with precision edge-paint finish.",
+      "dimensions": "22cm Diameter × 8cm D",
+      "colorways": [
+        "Sage Olive",
+        "Classic Black",
+        "Rust"
+      ],
+      "stock": 3,
+      "status": "active",
+      "views": 204,
+      "addToCarts": 41,
+      "purchases": 13,
+      "revenue": 18850
+    },
+    {
+      "id": "artisan-leather-apron",
+      "name": "Master Craftsman Apron",
+      "subtitle": "Workshop & Braai Edition",
+      "category": "Small Goods",
+      "price": 1690,
+      "priceDisplay": "R1690",
+      "image": "/assets/product-apron.jpg",
+      "description": "Cheap canvas aprons scorch and stain. Built to work hard and wear well, our heavyweight leather apron protects you behind the braai, at the espresso bar, or in the studio.",
+      "leatherNotes": "Heavyweight oil-tanned hide with cross-back comfort straps.",
+      "dimensions": "One size • Adjustable cross harness",
+      "colorways": [
+        "Dark Umber",
+        "Cognac"
+      ],
+      "stock": 6,
+      "status": "active",
+      "views": 132,
+      "addToCarts": 19,
+      "purchases": 6,
+      "revenue": 10140
+    },
+    {
+      "id": "handcrafted-dress-belt",
+      "name": "Heirloom Stitched Belt",
+      "subtitle": "Single-Piece Bridle Hide",
+      "category": "Small Goods",
+      "price": 550,
+      "priceDisplay": "R550",
+      "image": "/assets/product-belt.jpg",
+      "description": "Bonded department-store belts crack within months. Cut from a single thick strap of full-grain hide, our Heirloom Belt stays supple, structured, and waist-defining for decades.",
+      "leatherNotes": "3.8mm full-grain strap hide with heavy cast brass buckle.",
+      "dimensions": "35mm width • Sizes 30 to 44",
+      "colorways": [
+        "Chestnut",
+        "Classic Black",
+        "Tan"
+      ],
+      "stock": 15,
+      "status": "active",
+      "views": 168,
+      "addToCarts": 36,
+      "purchases": 16,
+      "revenue": 8800
+    },
+    {
+      "id": "bundle-homegoing",
+      "name": "Homegoing",
+      "subtitle": "travel bag, toiletry bag + passport cover",
+      "category": "Bundles",
+      "price": 2575,
+      "priceDisplay": "R2575",
+      "image": "/assets/bundle-homegoing-travel.jpg",
+      "gallery": [
+        "/assets/bundle-homegoing-travel.jpg",
+        "/assets/bundle-homegoing-toiletry.jpg",
+        "/assets/bundle-homegoing-passport.jpg"
+      ],
+      "description": "Disorganized luggage steals calm before a journey even starts. Travel composed with our flagship three-piece ensemble: a two-toned full-grain weekender duffle, an Isishweshwe-lined leather toiletry bag, and a hand-stitched passport sleeve.",
+      "leatherNotes": "Two-toned cognac and chestnut hides with heavy-duty brass YKK zip hardware.",
+      "dimensions": "Duffle 52cm • Toiletry 24cm • Passport 14cm × 10cm",
+      "colorways": [
+        "Two-Toned Cognac & Black",
+        "Heritage Chestnut"
+      ],
+      "badge": "Save R450",
+      "stock": 5,
+      "status": "active",
+      "views": 357,
+      "addToCarts": 61,
+      "purchases": 19,
+      "revenue": 48925
+    },
+    {
+      "id": "bundle-phandle",
+      "name": "Phandle",
+      "subtitle": "handbag + card holder + keychain",
+      "category": "Bundles",
+      "price": 1500,
+      "priceDisplay": "R1500",
+      "image": "/assets/bundle-phandle-tote.jpg",
+      "gallery": [
+        "/assets/bundle-phandle-tote.jpg",
+        "/assets/hero-cardholders.jpg"
+      ],
+      "description": "Step out with a matched kit instead of mismatched accessories. Phandle pairs our architectural rust-cognac leather handbag with a matching 2-slot snap cardholder and riveted leather keychain.",
+      "leatherNotes": "Supple rust-cognac full-grain hide with solid brass rivets.",
+      "dimensions": "Tote 36cm × 32cm • Cardholder 10.5cm × 7.5cm",
+      "colorways": [
+        "Rust Cognac",
+        "Chicago Green",
+        "Classic Black"
+      ],
+      "badge": "Daily Trio",
+      "stock": 8,
+      "status": "active",
+      "views": 229,
+      "addToCarts": 39,
+      "purchases": 14,
+      "revenue": 21000
+    },
+    {
+      "id": "bundle-julile",
+      "name": "Julile",
+      "subtitle": "journal + bible cover + bookmark",
+      "category": "Bundles",
+      "price": 750,
+      "priceDisplay": "R750",
+      "image": "/assets/bundle-julile-bible.jpg",
+      "gallery": [
+        "/assets/bundle-julile-bible.jpg",
+        "/assets/hero-journal-cover.jpg",
+        "/assets/hero-bookmarks.jpg"
+      ],
+      "description": "Protect the books you return to every morning. Julile unites a personalised leather Bible cover, an A5 journal sleeve, and a debossed bookmark built to honor your daily quiet time.",
+      "leatherNotes": "Rich saddle leather ready for custom blind-debossed initials.",
+      "dimensions": "Custom fit for standard & study Bibles + A5 journal",
+      "colorways": [
+        "Saddle Tan",
+        "Deep Espresso"
+      ],
+      "badge": "Custom Debossing",
+      "stock": 12,
+      "status": "active",
+      "views": 278,
+      "addToCarts": 56,
+      "purchases": 22,
+      "revenue": 16500
+    },
+    {
+      "id": "bundle-sebenza",
+      "name": "Sebenza",
+      "subtitle": "mousepad + laptop sleeve + backpack",
+      "category": "Bundles",
+      "price": 1257,
+      "priceDisplay": "R1257",
+      "image": "/assets/bundle-sebenza-backpack.jpg",
+      "gallery": [
+        "/assets/bundle-sebenza-backpack.jpg",
+        "/assets/product-laptop-bag.jpg"
+      ],
+      "description": "Ordinary nylon bags never command a boardroom. Built for founders moving between studio, cafe, and airport lounge, Sebenza delivers a structured leather backpack, padded laptop sleeve, and desk mousepad.",
+      "leatherNotes": "Structured pull-up cowhide that develops a distinguished patina.",
+      "dimensions": "Backpack fits up to 16\" laptops • Mousepad 26cm × 21cm",
+      "colorways": [
+        "Chestnut Pull-Up",
+        "Classic Black"
+      ],
+      "badge": "Studio Work Set",
+      "stock": 6,
+      "status": "active",
+      "views": 264,
+      "addToCarts": 45,
+      "purchases": 15,
+      "revenue": 18855
+    }
+  ],
+  "orders": [
+    {
+      "id": "XD-1042",
+      "createdAt": "2026-12-15T11:00:24.030Z",
+      "customerName": "Nomsa M.",
+      "customerEmail": "nomsa.m@example.co.za",
+      "customerPhone": "082 555 0142",
+      "deliveryAddress": "45 Rivonia Rd, Sandton, Johannesburg",
+      "items": [
+        {
+          "productId": "bundle-homegoing",
+          "name": "Homegoing",
+          "colorway": "Two-Toned Cognac & Black",
+          "price": 2575,
+          "quantity": 1
+        }
+      ],
+      "total": 2575,
+      "status": "Dispatched"
+    },
+    {
+      "id": "XD-1043",
+      "createdAt": "2026-12-16T11:00:24.031Z",
+      "customerName": "Thato K.",
+      "customerEmail": "thato.k@example.co.za",
+      "customerPhone": "073 555 0198",
+      "deliveryAddress": "18 Kloof St, Gardens, Cape Town",
+      "items": [
+        {
+          "productId": "fikile-crossbody",
+          "name": "Fikile",
+          "colorway": "Classic Black",
+          "price": 1650,
+          "quantity": 1
+        },
+        {
+          "productId": "cardholder-duo",
+          "name": "2-Slot Pocket Cardholder",
+          "colorway": "Olive Moss",
+          "price": 420,
+          "quantity": 1
+        }
+      ],
+      "total": 2070,
+      "status": "Crafting"
+    }
+  ],
+  "inquiries": [
+    {
+      "id": "INQ-201",
+      "createdAt": "2026-12-14T11:00:24.031Z",
+      "name": "Lerato D.",
+      "email": "lerato.d@example.co.za",
+      "pieceType": "Personalised Bible or Journal Cover",
+      "monogram": "L.D. 2026",
+      "notes": "Saddle Tan hide, standard study Bible 23cm x 16cm.",
+      "status": "Quoted"
+    }
+  ],
+  "subscribers": [
+    {
+      "email": "nomsa.m@example.co.za",
+      "subscribedAt": "2026-12-12T11:00:24.031Z"
+    },
+    {
+      "email": "sipho.n@example.co.za",
+      "subscribedAt": "2026-12-15T11:00:24.031Z"
+    }
+  ]
+}
