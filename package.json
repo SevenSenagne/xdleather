@@ -12,6 +12,7 @@
     "start": "node dist-server/prodServer.js"
   },
   "dependencies": {
+    "@netlify/blobs": "^11.1.13",
     "gsap": "^3.12.7",
     "lenis": "^1.2.3",
     "lucide-react": "^0.475.0",
@@ -19,6 +20,7 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@netlify/functions": "^7.0.0",
     "@tailwindcss/vite": "^4.0.14",
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.4",

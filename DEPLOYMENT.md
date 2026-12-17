@@ -22,12 +22,18 @@ See `.env.example`:
 
 ## Deploying to Cloud Hosting
 
-### Option A: Render (`render.yaml` included)
+### Option A: Netlify (`netlify.toml` + Netlify Functions & Blobs included)
+1. Push this repository to GitHub (`SevenSenagne/xdleather`).
+2. Connect the repository in Netlify (or link your existing Netlify site). Netlify reads [netlify.toml](netlify.toml) automatically (`npm run build`, publishes `dist/`, and deploys `netlify/functions/api.mts`).
+3. Storefront data, salted owner credentials, and uploaded product images persist automatically via Netlify Blobs (`xd-leather-data` and `xd-leather-uploads`).
+4. Optionally set `ADMIN_INITIAL_PASSWORD` in Netlify **Site settings -> Environment variables** before your first sign-in (defaults to `XDLeather@2020`).
+
+### Option B: Render (`render.yaml` included)
 1. Push this repository to GitHub/GitLab (`XD LEATHER/` is excluded automatically via `.gitignore`).
 2. Create a **New Blueprint** on Render pointing to the repository.
 3. Set `ADMIN_INITIAL_PASSWORD` when prompted and attach the 1 GB persistent disk at `/app/data`.
 
-### Option B: Docker / Fly.io / Railway / VPS (`Dockerfile` included)
+### Option C: Docker / Fly.io / Railway / VPS (`Dockerfile` included)
 ```sh
 docker build -t xd-leather-accessories .
 docker run -d -p 3000:3000 -v xd_data:/app/data --name xd-leather xd-leather-accessories
