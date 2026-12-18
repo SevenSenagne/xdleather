@@ -1,9 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Eye, Plus } from 'lucide-react';
 import { BUNDLES } from '../data/catalog';
 import { useCart } from '../context/CartContext';
 import { useStore } from '../context/StoreContext';
+import { WaveSectionTransition } from './WaveSectionTransition';
+import { ScrollRevealText } from './ScrollRevealText';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const CARD_HEIGHT_CLASSES = [
   'h-[430px] sm:h-[460px] lg:h-[470px]',
@@ -52,6 +57,7 @@ export const BundlesSection: React.FC = () => {
   const bundlesToDisplay = liveBundles.length > 0 ? liveBundles : BUNDLES;
 
   const sectionRef = useRef<HTMLElement>(null);
+  const bgRef = useRef<HTMLImageElement>(null);
   const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [tappedIds, setTappedIds] = useState<Record<string, boolean>>({});
@@ -59,6 +65,27 @@ export const BundlesSection: React.FC = () => {
   useEffect(() => {
     const sectionEl = sectionRef.current;
     if (!sectionEl) return;
+
+    const ctx = gsap.context(() => {
+      if (bgRef.current) {
+        gsap.fromTo(
+          bgRef.current,
+          { yPercent: -6, scale: 1.08 },
+          {
+            yPercent: 6,
+            scale: 1.02,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: sectionEl,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true,
+              invalidateOnRefresh: true,
+            },
+          }
+        );
+      }
+    }, sectionRef);
 
     let cardsRevealed = false;
     const observer = new IntersectionObserver(
@@ -83,7 +110,10 @@ export const BundlesSection: React.FC = () => {
     );
     observer.observe(sectionEl);
 
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      ctx.revert();
+    };
   }, []);
 
   const toggleTapFlip = (id: string) => {
@@ -94,20 +124,38 @@ export const BundlesSection: React.FC = () => {
     <section
       id="bundles"
       ref={sectionRef}
-      className="relative overflow-hidden bg-[#0A0A0A] px-[4.5vw] py-20 text-white sm:py-28"
+      className="relative bg-[#0A0A0A] px-[4.5vw] py-20 text-white sm:py-28"
     >
+      {/* Savvia Liquid Bell-Curve Transition Wave */}
+      <WaveSectionTransition fill="#0A0A0A" />
+
+      {/* Restored Parallax Cow Herd Backdrop inside inner overflow wrapper */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <img
+          ref={bgRef}
+          src="/assets/bundles-herd-bg.jpg"
+          alt="South African full-grain hide heritage"
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover object-center opacity-55 will-change-transform"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0A]/80 via-[#0A0A0A]/55 to-[#0A0A0A]/80" />
+      </div>
+
       {/* Centered Two-Line Editorial Header matching Reference */}
-      <div className="mx-auto max-w-2xl text-center">
-        <h2 className="font-questrial text-[11px] tracking-[0.22em] text-white/55 uppercase sm:text-xs">
+      <div className="relative z-10 mx-auto max-w-2xl text-center">
+        <h2 className="font-questrial text-[11px] tracking-[0.22em] text-white/75 uppercase sm:text-xs">
           SHOP OUR BUNDLES
         </h2>
-        <p className="font-cinzel mt-1.5 text-sm tracking-[0.14em] text-white uppercase sm:text-base">
-          CURATED FULL-GRAIN SETS
-        </p>
+        <ScrollRevealText
+          as="p"
+          text="CURATED FULL-GRAIN SETS"
+          className="font-cinzel mt-1.5 text-sm tracking-[0.14em] text-white uppercase sm:text-base"
+        />
       </div>
 
       {/* Staggered 4-Card Bottom-Aligned 3D Flip Deck */}
-      <div className="mx-auto mt-12 grid max-w-[1440px] grid-cols-1 gap-4 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4 lg:items-end lg:gap-3.5">
+      <div className="relative z-10 mx-auto mt-12 grid max-w-[1440px] grid-cols-1 gap-4 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4 lg:items-end lg:gap-3.5">
         {bundlesToDisplay.map((bundle, idx) => {
           const heightClass = CARD_HEIGHT_CLASSES[idx % CARD_HEIGHT_CLASSES.length];
           const theme = CARD_THEMES[idx % CARD_THEMES.length];

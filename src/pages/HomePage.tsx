@@ -1,9 +1,15 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { HeroSection } from '../components/HeroSection';
 import { BundlesSection } from '../components/BundlesSection';
 import { RecentReviewsSection } from '../components/RecentReviewsSection';
 import { ClientFavoriteSection } from '../components/ClientFavoriteSection';
 import { SiteFooter } from '../components/SiteFooter';
+import { WaveSectionTransition } from '../components/WaveSectionTransition';
+import { ScrollRevealText } from '../components/ScrollRevealText';
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface HomePageProps {
   loaderDone: boolean;
@@ -29,37 +35,94 @@ const STORYBRAND_STEPS = [
 ];
 
 export const HomePage: React.FC<HomePageProps> = ({ loaderDone, onScrollTo }) => {
+  const endureSectionRef = useRef<HTMLElement>(null);
+  const endureBgRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    const section = endureSectionRef.current;
+    const bg = endureBgRef.current;
+    if (!section || !bg) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        bg,
+        { yPercent: -6, scale: 1.08 },
+        {
+          yPercent: 6,
+          scale: 1.02,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true,
+            invalidateOnRefresh: true,
+          },
+        }
+      );
+    }, endureSectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <>
       <HeroSection loaderDone={loaderDone} onScrollTo={onScrollTo} />
       <BundlesSection />
 
-      {/* StoryBrand 3-Step Plan */}
-      <section className="bg-white px-[4.5vw] pt-20 pb-14 text-[#0A0A0A] sm:pt-24 sm:pb-16">
-        <div className="mx-auto max-w-7xl">
-          <div className="grid grid-cols-1 items-end gap-8 border-b border-[#ECEFEB] pb-12 lg:grid-cols-12">
+      {/* StoryBrand 3-Step Plan with Restored Cow Backdrop + Savvia Wave & Text Reveal */}
+      <section
+        ref={endureSectionRef}
+        className="relative bg-[#0E0B09] px-[4.5vw] pt-24 pb-24 text-white sm:pt-28 sm:pb-28"
+      >
+        <WaveSectionTransition fill="#0E0B09" ridgeStroke="rgba(255,255,255,0.22)" />
+
+        {/* Cow Herd Backdrop inside inner overflow wrapper */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <img
+            ref={endureBgRef}
+            src="/assets/bundles-herd-bg.jpg"
+            alt="South African cowhide heritage"
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover object-center opacity-50 will-change-transform"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/60 to-black/80" />
+        </div>
+
+        <div className="relative z-10 mx-auto max-w-7xl">
+          <div className="grid grid-cols-1 items-end gap-8 border-b border-white/20 pb-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <h2 className="type-h1 font-cinzel font-normal tracking-tight text-[#0A0A0A] uppercase">
-                CUT TO ENDURE
-              </h2>
+              <ScrollRevealText
+                as="h2"
+                text="CUT TO ENDURE"
+                className="type-h1 font-cinzel font-normal tracking-tight text-white uppercase"
+              />
             </div>
             <div className="lg:col-span-5">
-              <p className="type-body-1 text-[#2B2B2B]">
-                Full-grain South African leather crafted to outlast trends.
-              </p>
+              <ScrollRevealText
+                as="p"
+                text="Full-grain South African leather crafted to outlast trends."
+                className="type-body-1 text-white/95"
+              />
             </div>
           </div>
 
           <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
             {STORYBRAND_STEPS.map((item) => (
-              <div key={item.step} className="border border-[#ECEFEB] bg-white p-8">
+              <div
+                key={item.step}
+                className="border border-white/25 bg-white/95 p-8 text-[#0A0A0A] shadow-[0_20px_50px_rgba(0,0,0,0.35)]"
+              >
                 <span className="font-cinzel text-2xl text-[#BC0A0F]">{item.step}</span>
                 <h3 className="font-cinzel mt-4 text-xl font-medium text-[#0A0A0A]">
                   {item.title}
                 </h3>
-                <p className="font-questrial mt-3 text-sm leading-relaxed text-[#333]">
-                  {item.copy}
-                </p>
+                <ScrollRevealText
+                  as="p"
+                  text={item.copy}
+                  className="font-questrial mt-3 text-sm leading-relaxed text-[#2B2B2B]"
+                />
               </div>
             ))}
           </div>

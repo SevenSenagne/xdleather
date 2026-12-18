@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { GBP_REVIEWS, GBP_RATING, GBP_REVIEW_COUNT, GBP_URL } from '../data/reviews';
+import { WaveSectionTransition } from './WaveSectionTransition';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -141,10 +142,13 @@ export const RecentReviewsSection: React.FC = () => {
       id="reviews"
       ref={sectionRef}
       aria-label="Recent Google Business Profile Reviews"
-      className="w-full overflow-hidden border-t border-[#ECEFEB] bg-white py-20 text-[#0A0A0A] sm:py-24"
+      className="relative w-full bg-white py-20 text-[#0A0A0A] sm:py-24"
     >
+      {/* Savvia White Liquid Bell-Curve Wave + Architectural Margin Grid */}
+      <WaveSectionTransition fill="#FFFFFF" showGrid />
+
       {/* Top Infinite Horizontal Marquee Header (Casa Momo Style) */}
-      <div className="w-full overflow-hidden border-b border-[#ECEFEB] pb-6 sm:pb-8">
+      <div className="relative z-10 w-full overflow-hidden border-b border-[#ECEFEB] pb-6 sm:pb-8">
         <div
           ref={marqueeTrackRef}
           className="flex w-max items-center will-change-transform select-none"

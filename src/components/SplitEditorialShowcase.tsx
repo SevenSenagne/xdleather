@@ -3,6 +3,8 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight } from 'lucide-react';
 import { SiteFooter } from './SiteFooter';
+import { WaveSectionTransition } from './WaveSectionTransition';
+import { ScrollRevealText } from './ScrollRevealText';
 import type { PageRoute } from '../types/routes';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -152,12 +154,16 @@ export const SplitEditorialShowcase: React.FC<SplitEditorialShowcaseProps> = ({
             {pageTitle}
           </h1>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-12">
-            <p className="font-questrial text-sm leading-relaxed text-[#2B2B2B] sm:text-base">
-              {introLeft}
-            </p>
-            <p className="font-questrial text-sm leading-relaxed text-[#2B2B2B] sm:text-base">
-              {introRight}
-            </p>
+            <ScrollRevealText
+              as="p"
+              text={introLeft}
+              className="font-questrial text-sm leading-relaxed text-[#2B2B2B] sm:text-base"
+            />
+            <ScrollRevealText
+              as="p"
+              text={introRight}
+              className="font-questrial text-sm leading-relaxed text-[#2B2B2B] sm:text-base"
+            />
           </div>
         </div>
       </section>
@@ -459,11 +465,15 @@ export const SplitEditorialShowcase: React.FC<SplitEditorialShowcaseProps> = ({
       {children}
 
       {/* Band C: Signature Red (#BC0A0F) & White Next-Page Transition Band matching XD Leather brand */}
-      <div className="bg-[#BC0A0F] px-[4.5vw] py-20 text-white sm:py-28">
-        <div className="mx-auto max-w-6xl text-center">
-          <h2 className="font-cinzel text-[clamp(2rem,4.6vw,4.4rem)] leading-tight font-normal tracking-tight text-white">
-            {closingStatement}
-          </h2>
+      <div className="relative bg-[#BC0A0F] px-[4.5vw] py-20 text-white sm:py-28">
+        <WaveSectionTransition fill="#BC0A0F" />
+
+        <div className="relative z-10 mx-auto max-w-6xl text-center">
+          <ScrollRevealText
+            as="h2"
+            text={closingStatement}
+            className="font-cinzel text-[clamp(2rem,4.6vw,4.4rem)] leading-tight font-normal tracking-tight text-white"
+          />
         </div>
 
         <div className="mx-auto mt-16 flex max-w-7xl flex-col items-start justify-between gap-6 border-t border-white/30 pt-8 sm:flex-row sm:items-center">

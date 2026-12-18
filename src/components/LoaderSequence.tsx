@@ -332,7 +332,7 @@ export const LoaderSequence: React.FC<LoaderSequenceProps> = ({ onComplete }) =>
 
           {/* Upper Subcopy + Concave 5-Card Ribbon Preview above couch */}
           <div className="relative z-10 mt-[clamp(3rem,9.5vh,6.25rem)] flex flex-col items-center">
-            <p className="font-questrial mx-auto mt-0 max-w-[54ch] text-center text-[clamp(0.84rem,min(1vw,1.8vh),1.08rem)] leading-snug text-[#2B2B2B]">
+            <p className="font-questrial mx-auto mt-0 max-w-[54ch] text-center text-[clamp(0.84rem,min(1vw,1.8vh),1.08rem)] leading-snug text-[#2B2B2B] uppercase">
               Handcrafted South African full-grain leather built to hold its shape for years.
             </p>
 

@@ -4,6 +4,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { LegalModal, type LegalTab } from './LegalModal';
+import { WaveSectionTransition } from './WaveSectionTransition';
+import { ScrollRevealText } from './ScrollRevealText';
 import type { PageRoute } from '../types/routes';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -89,16 +91,20 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onNavigate, onBackToTop 
   };
 
   return (
-    <footer className="w-full overflow-hidden">
+    <footer className="relative w-full">
+      <WaveSectionTransition fill="#FFFFFF" showGrid />
+
       {/* Upper Architectural White Section */}
-      <div className="border-t border-[#ECEFEB] bg-white px-[4.5vw] pt-16 pb-10 text-[#0A0A0A] sm:pt-20 sm:pb-12">
+      <div className="relative z-10 border-t border-[#ECEFEB] bg-white px-[4.5vw] pt-16 pb-10 text-[#0A0A0A] sm:pt-20 sm:pb-12">
         {/* Top 3-Column Row */}
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
           {/* Col 1: StoryBrand Prompt + Bold Underlined WhatsApp CTA */}
           <div className="lg:col-span-5">
-            <p className="font-questrial text-[clamp(1.5rem,2.4vw,2.6rem)] leading-tight text-[#B5B2AC]">
-              Talk to us about your piece
-            </p>
+            <ScrollRevealText
+              as="p"
+              text="Talk to us about your piece"
+              className="font-questrial text-[clamp(1.5rem,2.4vw,2.6rem)] leading-tight text-[#7D7A74]"
+            />
             <div className="mt-1">
               <a
                 href={WHATSAPP_URL}

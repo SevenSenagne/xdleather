@@ -3,6 +3,8 @@ import gsap from 'gsap';
 import { FIKILE_PRODUCT } from '../data/catalog';
 import { useCart } from '../context/CartContext';
 import { useStore } from '../context/StoreContext';
+import { WaveSectionTransition } from './WaveSectionTransition';
+import { ScrollRevealText } from './ScrollRevealText';
 
 export const ClientFavoriteSection: React.FC = () => {
   const { addToCart, openProductModal } = useCart();
@@ -56,8 +58,10 @@ export const ClientFavoriteSection: React.FC = () => {
     <section
       id="fikile"
       ref={sectionRef}
-      className="grid min-h-[86vh] w-full grid-cols-1 border-y border-[#ECEFEB] lg:grid-cols-2"
+      className="relative grid min-h-[86vh] w-full grid-cols-1 border-y border-[#ECEFEB] lg:grid-cols-2"
     >
+      <WaveSectionTransition fill="#BC0A0F" />
+
       {/* Left Half: Pure White Mat Framing Fikile "Arrived" Polaroid */}
       <div className="flex items-center justify-center bg-white p-8 sm:p-14 lg:p-16">
         <div
@@ -91,10 +95,11 @@ export const ClientFavoriteSection: React.FC = () => {
             </span>
           </h2>
 
-          <p className="type-body-1 mt-6 max-w-[34ch] text-center font-normal text-white/95">
-            Structured full-grain cowhide with unmistakable poise. Built to move effortlessly from
-            morning meetings to evening dinners.
-          </p>
+          <ScrollRevealText
+            as="p"
+            text="Structured full-grain cowhide with unmistakable poise. Built to move effortlessly from morning meetings to evening dinners."
+            className="type-body-1 mt-6 max-w-[34ch] text-center font-normal text-white/95"
+          />
 
           <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
             <button
