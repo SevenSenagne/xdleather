@@ -1,43 +1,64 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Plus, Eye } from 'lucide-react';
+import { Eye, Plus } from 'lucide-react';
 import { BUNDLES } from '../data/catalog';
 import { useCart } from '../context/CartContext';
 import { useStore } from '../context/StoreContext';
 
-gsap.registerPlugin(ScrollTrigger);
+const CARD_HEIGHT_CLASSES = [
+  'h-[430px] sm:h-[460px] lg:h-[470px]',
+  'h-[430px] sm:h-[460px] lg:h-[525px]',
+  'h-[430px] sm:h-[460px] lg:h-[425px]',
+  'h-[430px] sm:h-[460px] lg:h-[425px]',
+];
+
+interface CardTheme {
+  surface: string;
+  accentText: string;
+  primaryBtn: string;
+  secondaryBtn: string;
+}
+
+const CARD_THEMES: CardTheme[] = [
+  {
+    surface: 'bg-white text-[#0A0A0A]',
+    accentText: 'text-[#BC0A0F]',
+    primaryBtn: 'bg-[#BC0A0F] text-white hover:bg-[#96080C]',
+    secondaryBtn: 'border-[#0A0A0A]/25 text-[#0A0A0A] hover:border-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white',
+  },
+  {
+    surface: 'bg-[#BC0A0F] text-white',
+    accentText: 'text-white/90',
+    primaryBtn: 'bg-[#0A0A0A] text-white hover:bg-white hover:text-[#0A0A0A]',
+    secondaryBtn: 'border-white/40 text-white hover:border-white hover:bg-white/15',
+  },
+  {
+    surface: 'bg-[#ECEFEB] text-[#0A0A0A]',
+    accentText: 'text-[#BC0A0F]',
+    primaryBtn: 'bg-[#BC0A0F] text-white hover:bg-[#96080C]',
+    secondaryBtn: 'border-[#0A0A0A]/25 text-[#0A0A0A] hover:border-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white',
+  },
+  {
+    surface: 'bg-[#96080C] text-white',
+    accentText: 'text-white/90',
+    primaryBtn: 'bg-white text-[#96080C] hover:bg-[#0A0A0A] hover:text-white',
+    secondaryBtn: 'border-white/40 text-white hover:border-white hover:bg-white/15',
+  },
+];
 
 export const BundlesSection: React.FC = () => {
   const { addToCart, openProductModal } = useCart();
   const { bundles: liveBundles } = useStore();
   const bundlesToDisplay = liveBundles.length > 0 ? liveBundles : BUNDLES;
+
   const sectionRef = useRef<HTMLElement>(null);
-  const bgRef = useRef<HTMLImageElement>(null);
   const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [tappedIds, setTappedIds] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     const sectionEl = sectionRef.current;
     if (!sectionEl) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        bgRef.current,
-        { yPercent: -8, scale: 1.12 },
-        {
-          yPercent: 8,
-          scale: 1.04,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: sectionEl,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: true,
-            invalidateOnRefresh: true,
-          },
-        }
-      );
-    }, sectionRef);
 
     let cardsRevealed = false;
     const observer = new IntersectionObserver(
@@ -49,7 +70,7 @@ export const BundlesSection: React.FC = () => {
           const validCards = cardsRef.current.filter(Boolean);
           if (validCards.length > 0) {
             gsap.from(validCards, {
-              y: 20,
+              y: 22,
               duration: 0.55,
               stagger: 0.07,
               ease: 'power3.out',
@@ -58,120 +79,179 @@ export const BundlesSection: React.FC = () => {
           }
         }
       },
-      { threshold: 0.05 }
+      { threshold: 0.08 }
     );
     observer.observe(sectionEl);
 
-    return () => {
-      observer.disconnect();
-      ctx.revert();
-    };
+    return () => observer.disconnect();
   }, []);
+
+  const toggleTapFlip = (id: string) => {
+    setTappedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
   return (
     <section
       id="bundles"
       ref={sectionRef}
-      className="relative overflow-hidden bg-[#0A0A0A] py-20 text-white sm:py-28"
+      className="relative overflow-hidden bg-[#0A0A0A] px-[4.5vw] py-20 text-white sm:py-28"
     >
-      {/* Parallax Editorial Herd Backdrop */}
-      <img
-        ref={bgRef}
-        src="/assets/bundles-herd-bg.jpg"
-        alt="South African full-grain hide heritage"
-        loading="lazy"
-        decoding="async"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-70 will-change-transform"
-      />
+      {/* Centered Two-Line Editorial Header matching Reference */}
+      <div className="mx-auto max-w-2xl text-center">
+        <h2 className="font-questrial text-[11px] tracking-[0.22em] text-white/55 uppercase sm:text-xs">
+          SHOP OUR BUNDLES
+        </h2>
+        <p className="font-cinzel mt-1.5 text-sm tracking-[0.14em] text-white uppercase sm:text-base">
+          CURATED FULL-GRAIN SETS
+        </p>
+      </div>
 
-      {/* Atmospheric Vignette */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-black/35 to-black/65" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-white/15 to-transparent" />
+      {/* Staggered 4-Card Bottom-Aligned 3D Flip Deck */}
+      <div className="mx-auto mt-12 grid max-w-[1440px] grid-cols-1 gap-4 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4 lg:items-end lg:gap-3.5">
+        {bundlesToDisplay.map((bundle, idx) => {
+          const heightClass = CARD_HEIGHT_CLASSES[idx % CARD_HEIGHT_CLASSES.length];
+          const theme = CARD_THEMES[idx % CARD_THEMES.length];
+          const isFlipped = hoveredId === bundle.id || Boolean(tappedIds[bundle.id]);
 
-      <div className="relative z-10 mx-auto max-w-7xl px-[4.5vw]">
-        {/* Section 1 Heading */}
-        <div className="mb-12 overflow-hidden text-center sm:mb-16">
-          <h2 className="font-questrial text-[clamp(1.25rem,2.4vw,2.6rem)] tracking-[0.22em] text-white uppercase drop-shadow-sm">
-            SHOP OUR BUNDLES
-          </h2>
-          <div className="mx-auto mt-3 h-[1px] w-16 bg-white/50" />
-        </div>
-
-        {/* 4 Bundle Grid: Homegoing, Phandle, Julile, Sebenza */}
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-7">
-          {bundlesToDisplay.map((bundle, idx) => (
+          return (
             <div
               key={bundle.id}
               ref={(el) => {
                 cardsRef.current[idx] = el;
               }}
-              className="group flex flex-col items-center text-center"
+              style={{ perspective: '1400px' }}
+              tabIndex={0}
+              role="button"
+              aria-pressed={isFlipped}
+              aria-label={`${bundle.name} bundle, press or hover to view details`}
+              onPointerEnter={(e) => {
+                if (e.pointerType === 'mouse') {
+                  setHoveredId(bundle.id);
+                }
+              }}
+              onPointerLeave={(e) => {
+                if (e.pointerType === 'mouse') {
+                  setHoveredId((prev) => (prev === bundle.id ? null : prev));
+                }
+              }}
+              onClick={() => toggleTapFlip(bundle.id)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  toggleTapFlip(bundle.id);
+                }
+              }}
+              className={`group relative w-full cursor-pointer select-none focus:outline-none ${heightClass}`}
             >
-              {/* Crisp Framed Image Box matching Canva Section 1 */}
+              {/* 3D Flipper Body */}
               <div
-                onClick={() => openProductModal(bundle)}
-                className="relative aspect-[4/4.3] w-full cursor-pointer overflow-hidden border-[3px] border-white/95 bg-[#ECEFEB] shadow-[0_20px_50px_rgba(0,0,0,0.35)] transition-transform duration-300 group-hover:-translate-y-1.5"
+                style={{
+                  transformStyle: 'preserve-3d',
+                  transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)',
+                  transition: 'transform 0.72s cubic-bezier(0.22, 1, 0.36, 1)',
+                }}
+                className="relative h-full w-full will-change-transform"
               >
-                <img
-                  src={bundle.image}
-                  alt={bundle.name}
-                  loading="lazy"
-                  decoding="async"
-                  onError={(e) => {
-                    e.currentTarget.onerror = null;
-                    e.currentTarget.src = '/assets/hero-thandiwe-bag.jpg';
+                {/* FRONT FACE */}
+                <div
+                  style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
+                  className={`absolute inset-0 flex h-full w-full flex-col justify-between rounded-[14px] p-4 shadow-[0_24px_60px_rgba(0,0,0,0.45)] sm:p-5 ${theme.surface}`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-questrial text-[11px] opacity-80">
+                        ({idx + 1})
+                      </span>
+                      <span className="font-questrial text-[10px] tracking-[0.14em] uppercase opacity-85">
+                        {bundle.badge || 'ATELIER SET'}
+                      </span>
+                    </div>
+
+                    <h3 className="font-cinzel mt-3 text-[clamp(1.6rem,2.3vw,2.35rem)] leading-[0.98] font-semibold tracking-tight uppercase">
+                      {bundle.name}
+                    </h3>
+                    <p
+                      className={`font-questrial mt-1.5 text-xs tracking-[0.16em] uppercase ${theme.accentText}`}
+                    >
+                      {bundle.priceDisplay}
+                    </p>
+                  </div>
+
+                  {/* Inset Rounded Product Photograph */}
+                  <div className="mt-4 h-[54%] w-full overflow-hidden rounded-[10px] bg-black/10">
+                    <img
+                      src={bundle.image}
+                      alt={bundle.name}
+                      loading="lazy"
+                      decoding="async"
+                      onError={(e) => {
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = '/assets/hero-thandiwe-bag.jpg';
+                      }}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                </div>
+
+                {/* BACK FACE */}
+                <div
+                  style={{
+                    backfaceVisibility: 'hidden',
+                    WebkitBackfaceVisibility: 'hidden',
+                    transform: 'rotateY(180deg)',
                   }}
-                  className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                />
+                  className={`absolute inset-0 flex h-full w-full flex-col justify-between rounded-[14px] p-5 shadow-[0_24px_60px_rgba(0,0,0,0.55)] ${theme.surface}`}
+                >
+                  <div className="text-center">
+                    <span className="font-questrial text-[10px] tracking-[0.16em] uppercase opacity-85">
+                      {bundle.badge || bundle.name}
+                    </span>
+                  </div>
 
-                {bundle.badge && (
-                  <span className="font-questrial absolute top-3 left-3 bg-[#0A0A0A]/85 px-2.5 py-1 text-[10px] tracking-[0.16em] text-white uppercase">
-                    {bundle.badge}
-                  </span>
-                )}
+                  <div className="my-auto space-y-3 px-1 text-center">
+                    <p
+                      className={`font-questrial text-[11px] font-medium tracking-[0.12em] uppercase ${theme.accentText}`}
+                    >
+                      {bundle.subtitle} | {bundle.priceDisplay}
+                    </p>
+                    <p className="font-questrial text-[11px] leading-[1.55] tracking-[0.04em] uppercase opacity-90 sm:text-xs">
+                      {bundle.description}
+                    </p>
 
-                {/* Quick Actions (visible on touch mobile, hover reveal on desktop) */}
-                <div className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-2 bg-gradient-to-t from-black/80 via-black/45 to-transparent p-4 opacity-100 transition-opacity duration-200 sm:opacity-0 sm:group-hover:opacity-100">
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      openProductModal(bundle);
-                    }}
-                    className="font-questrial flex cursor-pointer items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-xs tracking-[0.12em] text-[#0A0A0A] uppercase transition hover:bg-[#ECEFEB]"
-                  >
-                    <Eye className="h-3.5 w-3.5" />
-                    Inspect
-                  </button>
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      addToCart(bundle);
-                    }}
-                    className="font-questrial flex cursor-pointer items-center gap-1.5 rounded-full bg-[#BC0A0F] px-3.5 py-2 text-xs tracking-[0.12em] text-white uppercase transition hover:bg-[#96080C]"
-                  >
-                    <Plus className="h-3.5 w-3.5" />
-                    Add Set
-                  </button>
+                    <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          openProductModal(bundle);
+                        }}
+                        className={`font-questrial inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-2 text-[11px] tracking-[0.12em] uppercase transition ${theme.secondaryBtn}`}
+                      >
+                        <Eye className="h-3.5 w-3.5" />
+                        Inspect
+                      </button>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          addToCart(bundle);
+                        }}
+                        className={`font-questrial inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-2 text-[11px] tracking-[0.12em] uppercase transition ${theme.primaryBtn}`}
+                      >
+                        <Plus className="h-3.5 w-3.5" />
+                        Add Set
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="text-right">
+                    <span className="font-questrial text-[11px] opacity-80">({idx + 1})</span>
+                  </div>
                 </div>
               </div>
-
-              {/* Canva Bundle Copy Below Tile */}
-              <div className="mt-5 flex flex-col items-center">
-                <h3 className="font-cinzel text-[clamp(1.35rem,1.9vw,2rem)] font-medium tracking-wide text-white">
-                  {bundle.name}
-                </h3>
-                <p className="font-questrial mt-1 min-h-[2.4rem] max-w-[24ch] text-sm leading-snug text-white/90">
-                  {bundle.subtitle}
-                </p>
-                <span className="font-cinzel mt-1.5 text-lg font-medium tracking-wider text-white">
-                  {bundle.priceDisplay}
-                </span>
-              </div>
             </div>
-          ))}
-        </div>
+          );
+        })}
       </div>
     </section>
   );
