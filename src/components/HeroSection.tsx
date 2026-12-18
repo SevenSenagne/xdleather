@@ -25,16 +25,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ loaderDone, onScrollTo
 
       {/* Upper Hero Typography + Concave Cylindrical Slider positioned cleanly ABOVE the couch */}
       <div className="relative z-20 mt-1 flex flex-col items-center">
-        <div className="overflow-visible px-4 text-center">
-          <h1
-            data-seg-reveal-title
-            className="font-princess pt-1 text-center text-[clamp(30px,min(4.3vw,7vh),88px)] leading-[1.24] text-[#0A0A0A]"
-          >
-            Quiet Luxury, Cut to Endure.
-          </h1>
-        </div>
+        <h1 className="sr-only">XD Leather Accessories</h1>
 
-        <p className="font-questrial mx-auto mt-0.5 max-w-[54ch] text-center text-[clamp(0.84rem,min(1vw,1.8vh),1.08rem)] leading-snug text-[#2B2B2B]">
+        <p className="font-questrial mx-auto -mt-0.5 max-w-[54ch] text-center text-[clamp(0.84rem,min(1vw,1.8vh),1.08rem)] leading-snug text-[#2B2B2B]">
           Handcrafted South African full-grain leather built to hold its shape for years.
         </p>
 
