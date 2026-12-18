@@ -70,14 +70,14 @@ export const HomePage: React.FC<HomePageProps> = ({ loaderDone, onScrollTo }) =>
       <HeroSection loaderDone={loaderDone} onScrollTo={onScrollTo} />
       <BundlesSection />
 
-      {/* StoryBrand 3-Step Plan with Restored Cow Backdrop + Savvia Wave & Text Reveal */}
+      {/* StoryBrand 3-Step Plan with Cowherd Backdrop (exclusively on Cut to Endure) */}
       <section
         ref={endureSectionRef}
-        className="relative bg-[#0E0B09] px-[4.5vw] pt-24 pb-24 text-white sm:pt-28 sm:pb-28"
+        className="relative overflow-hidden bg-[#0A0A0A] px-[4.5vw] pt-28 pb-24 text-white sm:pt-32 sm:pb-28"
       >
-        <WaveSectionTransition fill="#0E0B09" ridgeStroke="rgba(255,255,255,0.22)" />
+        <WaveSectionTransition fromColor="#0A0A0A" />
 
-        {/* Cow Herd Backdrop inside inner overflow wrapper */}
+        {/* Cow Herd Backdrop with smooth parallax and high-contrast gradient */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <img
             ref={endureBgRef}
@@ -85,9 +85,9 @@ export const HomePage: React.FC<HomePageProps> = ({ loaderDone, onScrollTo }) =>
             alt="South African cowhide heritage"
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-cover object-center opacity-50 will-change-transform"
+            className="h-full w-full object-cover object-center opacity-70 will-change-transform"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/60 to-black/80" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/68 via-black/55 to-[#0A0A0A]" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-7xl">
@@ -133,7 +133,10 @@ export const HomePage: React.FC<HomePageProps> = ({ loaderDone, onScrollTo }) =>
       <RecentReviewsSection />
 
       <ClientFavoriteSection />
-      <SiteFooter onNavigate={(target) => onScrollTo(target)} />
+      <SiteFooter
+        onNavigate={(target) => onScrollTo(target)}
+        topWaveSplitDesktop={{ left: '#FFFFFF', right: '#BC0A0F' }}
+      />
     </>
   );
 };

@@ -13,6 +13,8 @@ gsap.registerPlugin(ScrollTrigger);
 interface SiteFooterProps {
   onNavigate: (target: string) => void;
   onBackToTop?: () => void;
+  topWaveFrom?: string;
+  topWaveSplitDesktop?: { left: string; right: string };
 }
 
 const FOOTER_LINKS: { label: string; route: PageRoute }[] = [
@@ -34,7 +36,12 @@ const SOCIAL_LINKS = [
   { label: 'WhatsApp', href: WHATSAPP_URL },
 ];
 
-export const SiteFooter: React.FC<SiteFooterProps> = ({ onNavigate, onBackToTop }) => {
+export const SiteFooter: React.FC<SiteFooterProps> = ({
+  onNavigate,
+  onBackToTop,
+  topWaveFrom = '#BC0A0F',
+  topWaveSplitDesktop,
+}) => {
   const { subscribeNewsletter } = useStore();
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
@@ -91,11 +98,15 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onNavigate, onBackToTop 
   };
 
   return (
-    <footer className="relative w-full">
-      <WaveSectionTransition fill="#FFFFFF" showGrid />
+    <footer className="relative w-full overflow-hidden">
+      <WaveSectionTransition
+        fromColor={topWaveFrom}
+        splitDesktopColors={topWaveSplitDesktop}
+        showGrid
+      />
 
       {/* Upper Architectural White Section */}
-      <div className="relative z-10 border-t border-[#ECEFEB] bg-white px-[4.5vw] pt-16 pb-10 text-[#0A0A0A] sm:pt-20 sm:pb-12">
+      <div className="relative z-10 border-t border-[#ECEFEB] bg-white px-[4.5vw] pt-24 pb-10 text-[#0A0A0A] sm:pt-28 sm:pb-12">
         {/* Top 3-Column Row */}
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
           {/* Col 1: StoryBrand Prompt + Bold Underlined WhatsApp CTA */}

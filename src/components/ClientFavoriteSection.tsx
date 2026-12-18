@@ -58,12 +58,12 @@ export const ClientFavoriteSection: React.FC = () => {
     <section
       id="fikile"
       ref={sectionRef}
-      className="relative grid min-h-[86vh] w-full grid-cols-1 border-y border-[#ECEFEB] lg:grid-cols-2"
+      className="relative grid min-h-[86vh] w-full grid-cols-1 overflow-hidden border-y border-[#ECEFEB] lg:grid-cols-2"
     >
-      <WaveSectionTransition fill="#BC0A0F" />
+      <WaveSectionTransition fromColor="#FFFFFF" />
 
       {/* Left Half: Pure White Mat Framing Fikile "Arrived" Polaroid */}
-      <div className="flex items-center justify-center bg-white p-8 sm:p-14 lg:p-16">
+      <div className="flex items-center justify-center bg-white px-8 pt-16 pb-8 sm:p-14 lg:p-16">
         <div
           ref={photoWrapRef}
           onClick={() => openProductModal(fikile, 'Classic Black')}

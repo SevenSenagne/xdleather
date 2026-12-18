@@ -28,17 +28,17 @@ export const ScrollRevealText: React.FC<ScrollRevealTextProps> = ({
     const ctx = gsap.context(() => {
       gsap.fromTo(
         targets,
-        { opacity: 0.18, y: 6 },
+        { opacity: 0.28, y: 5 },
         {
           opacity: 1,
           y: 0,
-          stagger: 0.04,
+          stagger: 0.03,
           ease: 'none',
           scrollTrigger: {
             trigger: el,
-            start: 'top 90%',
-            end: 'top 46%',
-            scrub: 0.45,
+            start: 'top 92%',
+            end: 'top 62%',
+            scrub: 0.35,
             invalidateOnRefresh: true,
           },
         }

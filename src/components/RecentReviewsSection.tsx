@@ -142,10 +142,10 @@ export const RecentReviewsSection: React.FC = () => {
       id="reviews"
       ref={sectionRef}
       aria-label="Recent Google Business Profile Reviews"
-      className="relative w-full bg-white py-20 text-[#0A0A0A] sm:py-24"
+      className="relative w-full overflow-hidden bg-white pt-24 pb-20 text-[#0A0A0A] sm:pt-28 sm:pb-24"
     >
-      {/* Savvia White Liquid Bell-Curve Wave + Architectural Margin Grid */}
-      <WaveSectionTransition fill="#FFFFFF" showGrid />
+      {/* Savvia White Liquid Bell-Curve Wave rising out of Cut to Endure's #0A0A0A bottom edge */}
+      <WaveSectionTransition fromColor="#0A0A0A" showGrid />
 
       {/* Top Infinite Horizontal Marquee Header (Casa Momo Style) */}
       <div className="relative z-10 w-full overflow-hidden border-b border-[#ECEFEB] pb-6 sm:pb-8">

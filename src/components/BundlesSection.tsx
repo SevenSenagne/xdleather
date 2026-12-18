@@ -1,14 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Eye, Plus } from 'lucide-react';
 import { BUNDLES } from '../data/catalog';
 import { useCart } from '../context/CartContext';
 import { useStore } from '../context/StoreContext';
 import { WaveSectionTransition } from './WaveSectionTransition';
 import { ScrollRevealText } from './ScrollRevealText';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const CARD_HEIGHT_CLASSES = [
   'h-[430px] sm:h-[460px] lg:h-[470px]',
@@ -57,7 +54,6 @@ export const BundlesSection: React.FC = () => {
   const bundlesToDisplay = liveBundles.length > 0 ? liveBundles : BUNDLES;
 
   const sectionRef = useRef<HTMLElement>(null);
-  const bgRef = useRef<HTMLImageElement>(null);
   const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [tappedIds, setTappedIds] = useState<Record<string, boolean>>({});
@@ -65,27 +61,6 @@ export const BundlesSection: React.FC = () => {
   useEffect(() => {
     const sectionEl = sectionRef.current;
     if (!sectionEl) return;
-
-    const ctx = gsap.context(() => {
-      if (bgRef.current) {
-        gsap.fromTo(
-          bgRef.current,
-          { yPercent: -6, scale: 1.08 },
-          {
-            yPercent: 6,
-            scale: 1.02,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: sectionEl,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: true,
-              invalidateOnRefresh: true,
-            },
-          }
-        );
-      }
-    }, sectionRef);
 
     let cardsRevealed = false;
     const observer = new IntersectionObserver(
@@ -110,10 +85,7 @@ export const BundlesSection: React.FC = () => {
     );
     observer.observe(sectionEl);
 
-    return () => {
-      observer.disconnect();
-      ctx.revert();
-    };
+    return () => observer.disconnect();
   }, []);
 
   const toggleTapFlip = (id: string) => {
@@ -124,27 +96,14 @@ export const BundlesSection: React.FC = () => {
     <section
       id="bundles"
       ref={sectionRef}
-      className="relative bg-[#0A0A0A] px-[4.5vw] py-20 text-white sm:py-28"
+      className="relative overflow-hidden bg-[#0A0A0A] px-[4.5vw] pt-24 pb-20 text-white sm:pt-28 sm:pb-28"
     >
-      {/* Savvia Liquid Bell-Curve Transition Wave */}
-      <WaveSectionTransition fill="#0A0A0A" />
-
-      {/* Restored Parallax Cow Herd Backdrop inside inner overflow wrapper */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <img
-          ref={bgRef}
-          src="/assets/bundles-herd-bg.jpg"
-          alt="South African full-grain hide heritage"
-          loading="lazy"
-          decoding="async"
-          className="h-full w-full object-cover object-center opacity-55 will-change-transform"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0A]/80 via-[#0A0A0A]/55 to-[#0A0A0A]/80" />
-      </div>
+      {/* Smooth Non-Obstructing Liquid Wave Transition matching Hero bottom gradient */}
+      <WaveSectionTransition fromGradient={['#948E86', '#BDB7B0', '#948E86']} />
 
       {/* Centered Two-Line Editorial Header matching Reference */}
       <div className="relative z-10 mx-auto max-w-2xl text-center">
-        <h2 className="font-questrial text-[11px] tracking-[0.22em] text-white/75 uppercase sm:text-xs">
+        <h2 className="font-questrial text-[11px] tracking-[0.22em] text-white/65 uppercase sm:text-xs">
           SHOP OUR BUNDLES
         </h2>
         <ScrollRevealText

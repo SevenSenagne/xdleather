@@ -465,8 +465,8 @@ export const SplitEditorialShowcase: React.FC<SplitEditorialShowcaseProps> = ({
       {children}
 
       {/* Band C: Signature Red (#BC0A0F) & White Next-Page Transition Band matching XD Leather brand */}
-      <div className="relative bg-[#BC0A0F] px-[4.5vw] py-20 text-white sm:py-28">
-        <WaveSectionTransition fill="#BC0A0F" />
+      <div className="relative overflow-hidden bg-[#BC0A0F] px-[4.5vw] pt-24 pb-20 text-white sm:pt-32 sm:pb-28">
+        <WaveSectionTransition fromColor={children ? '#FFFFFF' : '#0A0A0A'} />
 
         <div className="relative z-10 mx-auto max-w-6xl text-center">
           <ScrollRevealText
