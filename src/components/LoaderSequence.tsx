@@ -331,8 +331,8 @@ export const LoaderSequence: React.FC<LoaderSequenceProps> = ({ onComplete }) =>
           </div>
 
           {/* Upper Subcopy + Concave 5-Card Ribbon Preview above couch */}
-          <div className="relative z-10 mt-1 flex flex-col items-center">
-            <p className="font-questrial mx-auto -mt-0.5 max-w-[54ch] text-center text-[clamp(0.84rem,min(1vw,1.8vh),1.08rem)] leading-snug text-[#2B2B2B]">
+          <div className="relative z-10 mt-[clamp(3rem,9.5vh,6.25rem)] flex flex-col items-center">
+            <p className="font-questrial mx-auto mt-0 max-w-[54ch] text-center text-[clamp(0.84rem,min(1vw,1.8vh),1.08rem)] leading-snug text-[#2B2B2B]">
               Handcrafted South African full-grain leather built to hold its shape for years.
             </p>
 
@@ -346,7 +346,7 @@ export const LoaderSequence: React.FC<LoaderSequenceProps> = ({ onComplete }) =>
             </svg>
             <div
               style={{ clipPath: 'url(#loader-concave-lens)' }}
-              className="relative -mx-[4.5vw] mt-2 flex h-[clamp(150px,24vh,235px)] w-screen items-center justify-center gap-3 overflow-hidden px-4"
+              className="relative -mx-[4.5vw] mt-3 flex h-[clamp(150px,24vh,235px)] w-screen items-center justify-center gap-3 overflow-hidden px-4"
             >
               {HERO_SLIDER_PRODUCTS.map((item, idx) => {
                 const rel = idx - 2;
