@@ -157,7 +157,7 @@ export const ProductDetailView: React.FC = () => {
   return (
     <section
       ref={rootRef}
-      className="flex min-h-screen w-full flex-col justify-between overflow-x-hidden bg-white px-[4.5vw] pt-24 pb-10 text-[#0A0A0A] sm:pt-28"
+      className="flex min-h-screen w-full flex-col justify-between overflow-x-clip bg-white px-[4.5vw] pt-24 pb-10 text-[#0A0A0A] sm:pt-28"
     >
       {/* Shared SVG Crescent Clip-Path for Segerman Curved-Whip Panels */}
       <svg width="0" height="0" className="pointer-events-none absolute" aria-hidden="true">
@@ -220,6 +220,7 @@ export const ProductDetailView: React.FC = () => {
               <img
                 src={panel.src}
                 alt={`${product.name} view ${idx + 1}`}
+                loading="eager"
                 decoding="async"
                 onError={(e) => {
                   e.currentTarget.onerror = null;
@@ -319,6 +320,7 @@ export const ProductDetailView: React.FC = () => {
               <img
                 src={nextItem.image}
                 alt={nextItem.name}
+                loading="eager"
                 decoding="async"
                 onError={(e) => {
                   e.currentTarget.onerror = null;

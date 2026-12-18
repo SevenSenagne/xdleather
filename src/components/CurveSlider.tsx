@@ -21,8 +21,13 @@ export const CurveSlider: React.FC<CurveSliderProps> = ({ isReady }) => {
   const stateRef = useRef({
     targetOffset: 0,
     currentOffset: 0,
+    pointerDown: false,
+    pointerId: null as number | null,
+    axisLock: null as 'x' | 'y' | null,
     isDragging: false,
     isHovered: false,
+    startX: 0,
+    startY: 0,
     lastX: 0,
     dragDistance: 0,
     velocity: 0,
@@ -105,16 +110,49 @@ export const CurveSlider: React.FC<CurveSliderProps> = ({ isReady }) => {
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     const s = stateRef.current;
-    s.isDragging = true;
+    s.pointerDown = true;
+    s.pointerId = e.pointerId;
+    s.startX = e.clientX;
+    s.startY = e.clientY;
     s.lastX = e.clientX;
     s.dragDistance = 0;
     s.velocity = 0;
-    e.currentTarget.setPointerCapture(e.pointerId);
+    if (e.pointerType === 'mouse') {
+      s.axisLock = 'x';
+      s.isDragging = true;
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } else {
+      s.axisLock = null;
+      s.isDragging = false;
+    }
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const s = stateRef.current;
-    if (!s.isDragging) return;
+    if (!s.pointerDown) return;
+
+    if (s.axisLock === null) {
+      const dxTotal = Math.abs(e.clientX - s.startX);
+      const dyTotal = Math.abs(e.clientY - s.startY);
+      if (Math.hypot(dxTotal, dyTotal) < 6) return;
+      if (dxTotal > dyTotal) {
+        s.axisLock = 'x';
+        s.isDragging = true;
+        s.lastX = e.clientX;
+        try {
+          e.currentTarget.setPointerCapture(e.pointerId);
+        } catch {
+          // Ignore if pointer cannot be captured
+        }
+      } else {
+        s.axisLock = 'y';
+        s.pointerDown = false;
+        s.isDragging = false;
+        return;
+      }
+    }
+
+    if (!s.isDragging || s.axisLock !== 'x') return;
     const dx = e.clientX - s.lastX;
     s.lastX = e.clientX;
     s.dragDistance += Math.abs(dx);
@@ -125,13 +163,18 @@ export const CurveSlider: React.FC<CurveSliderProps> = ({ isReady }) => {
 
   const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
     const s = stateRef.current;
+    s.pointerDown = false;
+    s.axisLock = null;
     if (!s.isDragging) return;
     s.isDragging = false;
     try {
-      e.currentTarget.releasePointerCapture(e.pointerId);
+      if (s.pointerId !== null) {
+        e.currentTarget.releasePointerCapture(s.pointerId);
+      }
     } catch {
       // Ignore if pointer already released
     }
+    s.pointerId = null;
     s.targetOffset -= s.velocity * 2.0;
   };
 
@@ -146,11 +189,15 @@ export const CurveSlider: React.FC<CurveSliderProps> = ({ isReady }) => {
   return (
     <div
       className="relative w-full select-none"
-      onMouseEnter={() => {
-        stateRef.current.isHovered = true;
+      onPointerEnter={(e) => {
+        if (e.pointerType === 'mouse') {
+          stateRef.current.isHovered = true;
+        }
       }}
-      onMouseLeave={() => {
-        stateRef.current.isHovered = false;
+      onPointerLeave={(e) => {
+        if (e.pointerType === 'mouse') {
+          stateRef.current.isHovered = false;
+        }
       }}
     >
       {/* Shared Transparent Concave Lens Clip-Path */}

@@ -71,9 +71,27 @@ export const TransitionProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     }
 
     tlRef.current?.kill();
+    gsap.killTweensOf([scrim, sheet]);
+    if (mainElRef.current) {
+      gsap.killTweensOf(mainElRef.current);
+      gsap.set(mainElRef.current, { scale: 1 });
+    }
 
     let midpointFired = false;
     let enteredFired = false;
+
+    const resetOverlay = () => {
+      gsap.set(scrim, { opacity: 0, pointerEvents: 'none' });
+      gsap.set(sheet, {
+        yPercent: 100,
+        scaleX: 0.85,
+        opacity: 1,
+        pointerEvents: 'none',
+      });
+      if (mainElRef.current) {
+        gsap.set(mainElRef.current, { clearProps: 'transform' });
+      }
+    };
 
     gsap.set(scrim, { opacity: 0, pointerEvents: 'auto' });
     gsap.set(sheet, {
@@ -85,18 +103,8 @@ export const TransitionProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     });
 
     const tl = gsap.timeline({
-      onComplete: () => {
-        gsap.set(scrim, { opacity: 0, pointerEvents: 'none' });
-        gsap.set(sheet, {
-          yPercent: 100,
-          scaleX: 0.85,
-          opacity: 1,
-          pointerEvents: 'none',
-        });
-        if (mainElRef.current) {
-          gsap.set(mainElRef.current, { clearProps: 'transform' });
-        }
-      },
+      onComplete: resetOverlay,
+      onInterrupt: resetOverlay,
     });
     tlRef.current = tl;
 
@@ -146,7 +154,7 @@ export const TransitionProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         [],
         0.1
       )
-      // Reveal incoming view at 0.12s while sheet & scrim lift away
+      // Reveal incoming view at 0.105s while sheet & scrim lift away quickly
       .call(
         () => {
           if (enteredFired) return;
@@ -154,16 +162,16 @@ export const TransitionProvider: React.FC<{ children: React.ReactNode }> = ({ ch
           onEntered?.();
         },
         [],
-        0.12
+        0.105
       )
       .to(
         [sheet, scrim],
         {
           opacity: 0,
-          duration: 0.2,
+          duration: 0.12,
           ease: 'power2.out',
         },
-        0.12
+        0.105
       );
   }, []);
 

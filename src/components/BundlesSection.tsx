@@ -8,10 +8,10 @@ import { WaveSectionTransition } from './WaveSectionTransition';
 import { ScrollRevealText } from './ScrollRevealText';
 
 const CARD_HEIGHT_CLASSES = [
-  'h-[430px] sm:h-[460px] lg:h-[470px]',
-  'h-[430px] sm:h-[460px] lg:h-[525px]',
-  'h-[430px] sm:h-[460px] lg:h-[425px]',
-  'h-[430px] sm:h-[460px] lg:h-[425px]',
+  'h-[455px] sm:h-[465px] lg:h-[470px]',
+  'h-[455px] sm:h-[465px] lg:h-[525px]',
+  'h-[455px] sm:h-[465px] lg:h-[425px]',
+  'h-[455px] sm:h-[465px] lg:h-[425px]',
 ];
 
 interface CardTheme {
@@ -162,7 +162,9 @@ export const BundlesSection: React.FC = () => {
                 {/* FRONT FACE */}
                 <div
                   style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
-                  className={`absolute inset-0 flex h-full w-full flex-col justify-between rounded-[14px] p-4 shadow-[0_24px_60px_rgba(0,0,0,0.45)] sm:p-5 ${theme.surface}`}
+                  className={`absolute inset-0 flex h-full w-full flex-col justify-between rounded-[14px] p-4 shadow-[0_24px_60px_rgba(0,0,0,0.45)] sm:p-5 ${theme.surface} ${
+                    isFlipped ? 'pointer-events-none' : 'pointer-events-auto'
+                  }`}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
@@ -189,7 +191,7 @@ export const BundlesSection: React.FC = () => {
                     <img
                       src={bundle.image}
                       alt={bundle.name}
-                      loading="lazy"
+                      loading="eager"
                       decoding="async"
                       onError={(e) => {
                         e.currentTarget.onerror = null;
@@ -207,7 +209,9 @@ export const BundlesSection: React.FC = () => {
                     WebkitBackfaceVisibility: 'hidden',
                     transform: 'rotateY(180deg)',
                   }}
-                  className={`absolute inset-0 flex h-full w-full flex-col justify-between rounded-[14px] p-5 shadow-[0_24px_60px_rgba(0,0,0,0.55)] ${theme.surface}`}
+                  className={`absolute inset-0 flex h-full w-full flex-col justify-between rounded-[14px] p-5 shadow-[0_24px_60px_rgba(0,0,0,0.55)] ${theme.surface} ${
+                    isFlipped ? 'pointer-events-auto' : 'pointer-events-none'
+                  }`}
                 >
                   <div className="text-center">
                     <span className="font-questrial text-[10px] tracking-[0.16em] uppercase opacity-85">

@@ -213,7 +213,7 @@ export const BespokePage: React.FC<BespokePageProps> = ({ onNavigate }) => {
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Share preferred colors, Bible dimensions, or quantity..."
-                    className="font-questrial mt-1.5 w-full border border-[#DDD5CC] bg-white px-4 py-2.5 text-sm outline-none focus:border-[#BC0A0F]"
+                    className="font-questrial mt-1.5 w-full border border-[#D9DBD7] bg-white px-4 py-2.5 text-sm outline-none focus:border-[#BC0A0F]"
                   />
                 </div>
 

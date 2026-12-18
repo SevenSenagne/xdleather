@@ -17,7 +17,11 @@ export const CartDrawer: React.FC = () => {
   const [placedOrder, setPlacedOrder] = useState<OrderRecord | null>(null);
 
   useEffect(() => {
-    if (!isCartOpen) return;
+    if (!isCartOpen) {
+      document.body.style.overflow = '';
+      return;
+    }
+    document.body.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         if (step === 'confirmed') {
@@ -28,7 +32,10 @@ export const CartDrawer: React.FC = () => {
       }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [closeCart, isCartOpen, step]);
 
   if (!isCartOpen) return null;
@@ -86,7 +93,7 @@ export const CartDrawer: React.FC = () => {
         onClick={handleClose}
       />
 
-      <aside className="relative z-10 flex h-full w-full max-w-md flex-col bg-white text-[#0A0A0A] shadow-2xl">
+      <aside className="relative z-10 flex h-[100dvh] w-full max-w-md flex-col bg-white text-[#0A0A0A] shadow-2xl">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-[#ECEFEB] px-6 py-5">
           <div className="flex items-center gap-2.5">
@@ -135,7 +142,7 @@ export const CartDrawer: React.FC = () => {
         )}
 
         {/* Drawer Body */}
-        <div className="flex-1 overflow-y-auto px-6 py-5">
+        <div data-lenis-prevent className="flex-1 overflow-y-auto px-6 py-5">
           {step === 'confirmed' ? (
             <div className="flex h-full flex-col items-center justify-center text-center">
               <CheckCircle2 className="h-12 w-12 text-[#BC0A0F]" />
@@ -239,6 +246,8 @@ export const CartDrawer: React.FC = () => {
                   <img
                     src={entry.product.image}
                     alt={entry.product.name}
+                    loading="eager"
+                    decoding="async"
                     className="h-24 w-20 shrink-0 rounded-lg border border-[#ECEFEB] bg-white object-contain p-1"
                   />
                   <div className="flex flex-1 flex-col justify-between">

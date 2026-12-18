@@ -11,7 +11,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ loaderDone, onScrollTo
   return (
     <section
       id="home"
-      className="relative flex h-[100dvh] min-h-[580px] w-full flex-col justify-between overflow-hidden bg-white px-[4.5vw] pt-12 pb-4 text-[#0A0A0A] sm:pt-14"
+      className="relative flex h-[100dvh] min-h-[560px] w-full flex-col justify-between overflow-hidden bg-white px-[4.5vw] pt-12 pb-4 text-[#0A0A0A] sm:pt-14"
     >
       {/* Circular Showroom Gallery Background at 90% Opacity */}
       <img
@@ -37,9 +37,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ loaderDone, onScrollTo
       </div>
 
       {/* Bottom 3-Column Hero Anchor fitting comfortably above the fold */}
-      <div className="relative z-20 mt-auto flex flex-wrap items-end justify-between gap-4 pt-1">
+      <div className="relative z-20 mt-auto grid grid-cols-3 items-end gap-2 pt-1">
         {/* Left: Collector Rating */}
-        <div className="font-questrial text-[11px] leading-snug text-[#0A0A0A] sm:text-xs">
+        <div className="font-questrial justify-self-start text-[11px] leading-snug text-[#0A0A0A] sm:text-xs">
           <div className="flex items-center gap-1 tracking-wider">
             <span>★★★★★</span>
             <span className="font-medium">4.9 •</span>
@@ -55,9 +55,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ loaderDone, onScrollTo
         <button
           type="button"
           onClick={() => onScrollTo('#bundles')}
-          className="group mx-auto flex cursor-pointer flex-col items-center gap-1.5 sm:mx-0"
+          className="group flex cursor-pointer flex-col items-center gap-1.5 justify-self-center text-center"
         >
-          <span className="font-questrial text-[11px] tracking-[0.14em] text-[#0A0A0A] uppercase transition group-hover:text-[#BC0A0F] sm:text-xs">
+          <span className="font-questrial text-[10px] tracking-[0.12em] text-[#0A0A0A] uppercase transition group-hover:text-[#BC0A0F] sm:text-xs sm:tracking-[0.14em]">
             EXPLORE OUR BUNDLES
           </span>
           <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#BC0A0F] text-white shadow-[0_10px_24px_rgba(188,10,15,0.3)] transition-transform duration-300 group-hover:translate-y-1">
@@ -70,14 +70,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ loaderDone, onScrollTo
           type="button"
           onClick={() => onScrollTo('/craft')}
           aria-label="Explore The Craft page"
-          className="cursor-pointer overflow-hidden rounded-sm border border-[#ECEFEB] shadow-sm transition hover:scale-105"
+          className="cursor-pointer justify-self-end overflow-hidden rounded-sm border border-[#ECEFEB] shadow-sm transition hover:scale-105"
         >
           <img
             src="/assets/xd-crest.jpg"
             alt="XD Leather Accessories Seal"
             fetchPriority="high"
             decoding="async"
-            className="h-12 w-12 object-cover sm:h-14 sm:w-14"
+            className="h-11 w-11 object-cover sm:h-14 sm:w-14"
           />
         </button>
       </div>

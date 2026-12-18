@@ -22,6 +22,7 @@ export const ScrollRevealText: React.FC<ScrollRevealTextProps> = ({
 
   useEffect(() => {
     const el = containerRef.current;
+    wordRefs.current = wordRefs.current.slice(0, words.length);
     const targets = wordRefs.current.filter(Boolean);
     if (!el || targets.length === 0) return;
 
@@ -39,6 +40,7 @@ export const ScrollRevealText: React.FC<ScrollRevealTextProps> = ({
             start: 'top 92%',
             end: 'top 62%',
             scrub: 0.35,
+            fastScrollEnd: true,
             invalidateOnRefresh: true,
           },
         }

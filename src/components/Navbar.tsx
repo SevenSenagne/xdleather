@@ -185,6 +185,12 @@ export const Navbar: React.FC<NavbarProps> = ({ loaderDone, currentRoute, onNavi
   }, []);
 
   useEffect(() => {
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, []);
+
+  useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isOpen) {
         closeMenu();
@@ -220,7 +226,7 @@ export const Navbar: React.FC<NavbarProps> = ({ loaderDone, currentRoute, onNavi
               : 'bg-transparent text-[#0A0A0A]'
         }`}
       >
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-3">
           {/* Brand Wordmark */}
           <a
             href="/"
@@ -228,13 +234,13 @@ export const Navbar: React.FC<NavbarProps> = ({ loaderDone, currentRoute, onNavi
               e.preventDefault();
               handleLinkNavigation('/');
             }}
-            className="font-questrial text-[clamp(0.95rem,1.45vw,1.65rem)] tracking-[0.12em] uppercase transition-opacity hover:opacity-75"
+            className="font-questrial whitespace-nowrap text-[clamp(0.82rem,1.45vw,1.65rem)] tracking-[0.12em] uppercase transition-opacity hover:opacity-75"
           >
             XD LEATHER ACCESSORIES
           </a>
 
           {/* Primary Top Links + Masked Roll MENU / CLOSE Trigger */}
-          <nav className="flex items-center gap-5 sm:gap-10">
+          <nav className="flex items-center gap-4 sm:gap-10">
             <button
               type="button"
               onClick={() => handleLinkNavigation('/')}
@@ -320,8 +326,9 @@ export const Navbar: React.FC<NavbarProps> = ({ loaderDone, currentRoute, onNavi
       {/* Fullscreen Top-Down Crimson Curtain Overlay */}
       <div
         ref={curtainRef}
+        data-lenis-prevent
         aria-hidden={!isOpen}
-        className={`fixed inset-0 z-[80] flex flex-col justify-between bg-[#BC0A0F] px-[4.5vw] pt-24 pb-10 text-white will-change-[clip-path] sm:pt-28 sm:pb-12 ${
+        className={`fixed inset-0 z-[80] flex flex-col justify-between overflow-y-auto bg-[#BC0A0F] px-[4.5vw] pt-24 pb-10 text-white will-change-[clip-path] sm:pt-28 sm:pb-12 ${
           isOpen ? 'pointer-events-auto' : 'pointer-events-none'
         }`}
       >

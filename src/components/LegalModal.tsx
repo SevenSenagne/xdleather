@@ -11,14 +11,21 @@ interface LegalModalProps {
 
 export const LegalModal: React.FC<LegalModalProps> = ({ activeTab, onTabChange, onClose }) => {
   useEffect(() => {
-    if (!activeTab) return;
+    if (!activeTab) {
+      document.body.style.overflow = '';
+      return;
+    }
+    document.body.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         onClose();
       }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [activeTab, onClose]);
 
   if (!activeTab) return null;
@@ -37,7 +44,10 @@ export const LegalModal: React.FC<LegalModalProps> = ({ activeTab, onTabChange, 
         onClick={onClose}
       />
 
-      <div className="relative z-10 max-h-[88vh] w-full max-w-2xl overflow-y-auto border border-[#ECEFEB] bg-white text-[#0A0A0A] shadow-[0_30px_90px_rgba(0,0,0,0.3)]">
+      <div
+        data-lenis-prevent
+        className="relative z-10 max-h-[88dvh] w-full max-w-2xl overflow-y-auto border border-[#ECEFEB] bg-white text-[#0A0A0A] shadow-[0_30px_90px_rgba(0,0,0,0.3)]"
+      >
         {/* Header */}
         <div className="flex items-center justify-between border-b border-[#ECEFEB] px-6 py-5 sm:px-8">
           <div className="flex items-center gap-3">

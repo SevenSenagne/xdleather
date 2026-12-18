@@ -42,6 +42,12 @@ export const WaveSectionTransition: React.FC<WaveSectionTransitionProps> = ({
     const wrap = wrapRef.current;
     if (!wrap) return;
 
+    const applyProgress = (val: number) => {
+      const d = buildCutoutPath(val);
+      if (desktopPathRef.current) desktopPathRef.current.setAttribute('d', d);
+      if (mobilePathRef.current) mobilePathRef.current.setAttribute('d', d);
+    };
+
     const proxy = { p: 0 };
     const ctx = gsap.context(() => {
       gsap.to(proxy, {
@@ -53,10 +59,12 @@ export const WaveSectionTransition: React.FC<WaveSectionTransitionProps> = ({
           end: 'top 42%',
           scrub: 0.35,
           invalidateOnRefresh: true,
+          onRefresh: (self) => {
+            proxy.p = self.progress;
+            applyProgress(self.progress);
+          },
           onUpdate: () => {
-            const d = buildCutoutPath(proxy.p);
-            if (desktopPathRef.current) desktopPathRef.current.setAttribute('d', d);
-            if (mobilePathRef.current) mobilePathRef.current.setAttribute('d', d);
+            applyProgress(proxy.p);
           },
         },
       });

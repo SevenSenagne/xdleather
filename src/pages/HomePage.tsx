@@ -83,7 +83,7 @@ export const HomePage: React.FC<HomePageProps> = ({ loaderDone, onScrollTo }) =>
             ref={endureBgRef}
             src="/assets/bundles-herd-bg.jpg"
             alt="South African cowhide heritage"
-            loading="lazy"
+            loading="eager"
             decoding="async"
             className="h-full w-full object-cover object-center opacity-70 will-change-transform"
           />

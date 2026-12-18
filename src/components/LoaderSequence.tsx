@@ -56,7 +56,7 @@ export const LoaderSequence: React.FC<LoaderSequenceProps> = ({ onComplete }) =>
       document.fonts?.ready ?? Promise.resolve(),
       ...PRELOAD_ASSETS.map(preloadImage),
     ]);
-    const safetyTimeout = new Promise<void>((resolve) => setTimeout(resolve, 650));
+    const safetyTimeout = new Promise<void>((resolve) => setTimeout(resolve, 180));
 
     Promise.race([preloadAll, safetyTimeout]).then(() => {
       if (cancelled || !rootRef.current) return;
@@ -251,7 +251,7 @@ export const LoaderSequence: React.FC<LoaderSequenceProps> = ({ onComplete }) =>
     }
     gsap.to(rootRef.current, {
       opacity: 0,
-      duration: 0.15,
+      duration: 0.1,
       ease: 'power2.out',
       onComplete: finishLoader,
     });
@@ -296,7 +296,7 @@ export const LoaderSequence: React.FC<LoaderSequenceProps> = ({ onComplete }) =>
           visibility: 'hidden',
           transform: 'translate(-50%, -50%) translateY(24px) scale(0.3)',
         }}
-        className="pointer-events-none fixed top-1/2 left-1/2 z-10 h-screen w-screen origin-center will-change-transform"
+        className="pointer-events-none fixed top-1/2 left-1/2 z-10 h-[100dvh] w-screen origin-center will-change-transform"
       >
         {/* Outer Crimson Rounded Bezel (#BC0A0F) */}
         <div

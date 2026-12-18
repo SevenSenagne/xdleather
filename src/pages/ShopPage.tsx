@@ -169,7 +169,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({ onNavigate }) => {
                     <img
                       src={product.image}
                       alt={product.name}
-                      loading="lazy"
+                      loading="eager"
                       decoding="async"
                       onError={(e) => {
                         e.currentTarget.onerror = null;

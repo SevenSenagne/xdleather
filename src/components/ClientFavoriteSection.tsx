@@ -72,7 +72,7 @@ export const ClientFavoriteSection: React.FC = () => {
           <img
             src={fikile.image || '/assets/fikile-polaroid.jpg'}
             alt="Fikile Arrived Leather Crossbody"
-            loading="lazy"
+            loading="eager"
             decoding="async"
             className="h-auto w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.02]"
           />

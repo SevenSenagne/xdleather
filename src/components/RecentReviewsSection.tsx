@@ -20,6 +20,11 @@ export const RecentReviewsSection: React.FC = () => {
     marqueeHalfWidth: 0,
     cardsX: 0,
     cardsHalfWidth: 0,
+    pointerDown: false,
+    pointerId: null as number | null,
+    axisLock: null as 'x' | 'y' | null,
+    startX: 0,
+    startY: 0,
     isDragging: false,
     isHovered: false,
     lastPointerX: 0,
@@ -44,12 +49,16 @@ export const RecentReviewsSection: React.FC = () => {
     ro.observe(marqueeHalf);
     ro.observe(cardsTrack);
 
-    let lastProgress = 0;
+    let lastProgress: number | null = null;
     const st = ScrollTrigger.create({
       trigger: sectionEl,
       start: 'top bottom',
       end: 'bottom top',
       onUpdate: (self) => {
+        if (lastProgress === null) {
+          lastProgress = self.progress;
+          return;
+        }
         const delta = self.progress - lastProgress;
         lastProgress = self.progress;
         // Translate vertical scroll momentum into subtle horizontal glide (Casa Momo feel)
@@ -105,15 +114,48 @@ export const RecentReviewsSection: React.FC = () => {
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     const s = animState.current;
-    s.isDragging = true;
+    s.pointerDown = true;
+    s.pointerId = e.pointerId;
+    s.startX = e.clientX;
+    s.startY = e.clientY;
     s.lastPointerX = e.clientX;
     s.velocity = 0;
-    e.currentTarget.setPointerCapture(e.pointerId);
+    if (e.pointerType === 'mouse') {
+      s.axisLock = 'x';
+      s.isDragging = true;
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } else {
+      s.axisLock = null;
+      s.isDragging = false;
+    }
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const s = animState.current;
-    if (!s.isDragging) return;
+    if (!s.pointerDown) return;
+
+    if (s.axisLock === null) {
+      const dxTotal = Math.abs(e.clientX - s.startX);
+      const dyTotal = Math.abs(e.clientY - s.startY);
+      if (Math.hypot(dxTotal, dyTotal) < 6) return;
+      if (dxTotal > dyTotal) {
+        s.axisLock = 'x';
+        s.isDragging = true;
+        s.lastPointerX = e.clientX;
+        try {
+          e.currentTarget.setPointerCapture(e.pointerId);
+        } catch {
+          // Ignore if pointer cannot be captured
+        }
+      } else {
+        s.axisLock = 'y';
+        s.pointerDown = false;
+        s.isDragging = false;
+        return;
+      }
+    }
+
+    if (!s.isDragging || s.axisLock !== 'x') return;
     const dx = e.clientX - s.lastPointerX;
     s.lastPointerX = e.clientX;
     s.cardsX += dx;
@@ -122,13 +164,18 @@ export const RecentReviewsSection: React.FC = () => {
 
   const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
     const s = animState.current;
+    s.pointerDown = false;
+    s.axisLock = null;
     if (!s.isDragging) return;
     s.isDragging = false;
     try {
-      e.currentTarget.releasePointerCapture(e.pointerId);
+      if (s.pointerId !== null) {
+        e.currentTarget.releasePointerCapture(s.pointerId);
+      }
     } catch {
       // Ignore if pointer already released
     }
+    s.pointerId = null;
   };
 
   const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
@@ -184,11 +231,15 @@ export const RecentReviewsSection: React.FC = () => {
       <div
         className="relative w-full cursor-grab overflow-hidden py-10 select-none active:cursor-grabbing sm:py-14"
         style={{ touchAction: 'pan-y' }}
-        onMouseEnter={() => {
-          animState.current.isHovered = true;
+        onPointerEnter={(e) => {
+          if (e.pointerType === 'mouse') {
+            animState.current.isHovered = true;
+          }
         }}
-        onMouseLeave={() => {
-          animState.current.isHovered = false;
+        onPointerLeave={(e) => {
+          if (e.pointerType === 'mouse') {
+            animState.current.isHovered = false;
+          }
         }}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}

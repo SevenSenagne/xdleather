@@ -64,23 +64,35 @@ export const SplitEditorialShowcase: React.FC<SplitEditorialShowcaseProps> = ({
     const rootEl = rootRef.current;
     if (!rootEl || chapters.length <= 1) return;
 
+    let lastIdx = 0;
+    let lastPhase: 'full' | 'header-only' | 'blank' = 'full';
+
     const applyProgressUpdate = (progress: number) => {
       const raw = progress * (chapters.length - 1);
       const nearest = Math.min(chapters.length - 1, Math.max(0, Math.round(raw)));
       const frac = raw - Math.floor(raw);
 
+      let nextPhase: 'full' | 'header-only' | 'blank';
       if (raw < chapters.length - 1 && frac > 0.38 && frac < 0.62) {
-        setCardPhase('blank');
+        nextPhase = 'blank';
       } else if (
         raw < chapters.length - 1 &&
         ((frac >= 0.28 && frac <= 0.38) || (frac >= 0.62 && frac <= 0.72))
       ) {
-        setCardPhase('header-only');
+        nextPhase = 'header-only';
       } else {
-        setCardPhase('full');
+        nextPhase = 'full';
       }
 
-      setActiveIdx(nearest);
+      if (nextPhase !== lastPhase) {
+        lastPhase = nextPhase;
+        setCardPhase(nextPhase);
+      }
+
+      if (nearest !== lastIdx) {
+        lastIdx = nearest;
+        setActiveIdx(nearest);
+      }
     };
 
     const endShift = -((chapters.length - 1) / chapters.length) * 100;
@@ -198,7 +210,7 @@ export const SplitEditorialShowcase: React.FC<SplitEditorialShowcaseProps> = ({
                     <img
                       src={chapter.leftImage}
                       alt={chapter.cardTitle}
-                      loading="lazy"
+                      loading="eager"
                       decoding="async"
                       onError={(e) => {
                         e.currentTarget.onerror = null;
@@ -237,7 +249,7 @@ export const SplitEditorialShowcase: React.FC<SplitEditorialShowcaseProps> = ({
               <img
                 src={chapter.rightImage}
                 alt={chapter.cardTitle}
-                loading="lazy"
+                loading="eager"
                 decoding="async"
                 onError={(e) => {
                   e.currentTarget.onerror = null;
@@ -336,7 +348,7 @@ export const SplitEditorialShowcase: React.FC<SplitEditorialShowcaseProps> = ({
               <img
                 src={chapter.rightImage}
                 alt={chapter.cardTitle}
-                loading="lazy"
+                loading="eager"
                 decoding="async"
                 onError={(e) => {
                   e.currentTarget.onerror = null;
@@ -379,7 +391,7 @@ export const SplitEditorialShowcase: React.FC<SplitEditorialShowcaseProps> = ({
                       <img
                         src={chapter.leftImage}
                         alt={chapter.cardTitle}
-                        loading="lazy"
+                        loading="eager"
                         decoding="async"
                         onError={(e) => {
                           e.currentTarget.onerror = null;
@@ -402,7 +414,10 @@ export const SplitEditorialShowcase: React.FC<SplitEditorialShowcaseProps> = ({
             </div>
 
             {/* Bottom Pinned Floating White Card with 3-Beat Transition */}
-            <div className="pointer-events-auto mx-auto w-full max-w-md border border-[#ECEFEB] bg-white p-5 text-[#0A0A0A] shadow-[0_24px_60px_rgba(0,0,0,0.28)] sm:p-6">
+            <div
+              data-lenis-prevent
+              className="pointer-events-auto mx-auto max-h-[48svh] w-full max-w-md overflow-y-auto border border-[#ECEFEB] bg-white p-5 text-[#0A0A0A] shadow-[0_24px_60px_rgba(0,0,0,0.28)] sm:p-6"
+            >
               <div
                 className={`flex items-baseline justify-between gap-3 border-b border-[#ECEFEB] pb-2.5 transition-opacity duration-200 ${
                   cardPhase === 'blank' ? 'opacity-0' : 'opacity-100'

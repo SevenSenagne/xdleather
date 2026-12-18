@@ -16,6 +16,7 @@ import { MakerPage } from './pages/MakerPage';
 import { BespokePage } from './pages/BespokePage';
 import { StoriesPage } from './pages/StoriesPage';
 import { applyPageSeo } from './utils/seo';
+import { preloadAllSiteImages } from './utils/preloadImages';
 import type { PageRoute } from './types/routes';
 
 const AdminPage = React.lazy(() =>
@@ -55,8 +56,13 @@ const AppShell: React.FC = () => {
 
   const [currentRoute, setCurrentRoute] = useState<PageRoute>(getInitialRoute);
   const [loaderDone, setLoaderDone] = useState(() => parseRoute(window.location.pathname) === '/admin');
+  const prevLoaderDoneRef = useRef(loaderDone);
   const lenisRef = useRef<Lenis | null>(null);
   const mainRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    preloadAllSiteImages();
+  }, []);
 
   useEffect(() => {
     applyPageSeo(currentRoute, selectedProduct?.product, activeProducts);
@@ -98,19 +104,42 @@ const AppShell: React.FC = () => {
   }, []);
 
   useEffect(() => {
+    const justFinishedLoader = !prevLoaderDoneRef.current && loaderDone;
+    prevLoaderDoneRef.current = loaderDone;
+
     if (!loaderDone) {
       lenisRef.current?.stop();
       document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-      if (currentRoute === '/' && !selectedProduct) {
-        lenisRef.current?.scrollTo(0, { immediate: true });
-        window.scrollTo(0, 0);
-      }
-      lenisRef.current?.start();
-      ScrollTrigger.refresh();
+      return;
     }
+
+    document.body.style.overflow = '';
+    if (justFinishedLoader && currentRoute === '/' && !selectedProduct) {
+      lenisRef.current?.scrollTo(0, { immediate: true });
+      window.scrollTo(0, 0);
+    }
+    lenisRef.current?.start();
+    const rafId = requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => cancelAnimationFrame(rafId);
   }, [loaderDone, selectedProduct, currentRoute]);
+
+  useEffect(() => {
+    let timerId: number | undefined;
+    const handleViewportChange = () => {
+      window.clearTimeout(timerId);
+      timerId = window.setTimeout(() => {
+        lenisRef.current?.resize();
+        ScrollTrigger.refresh();
+      }, 150);
+    };
+    window.addEventListener('resize', handleViewportChange, { passive: true });
+    window.addEventListener('orientationchange', handleViewportChange, { passive: true });
+    return () => {
+      window.clearTimeout(timerId);
+      window.removeEventListener('resize', handleViewportChange);
+      window.removeEventListener('orientationchange', handleViewportChange);
+    };
+  }, []);
 
   useEffect(() => {
     const onPopState = () => {
@@ -132,10 +161,24 @@ const AppShell: React.FC = () => {
       // In-page hash navigation on Home: smooth scroll immediately without heavy sheet transition
       if (isHashTarget && currentRoute === '/' && !selectedProduct) {
         onMidpointExtra?.();
+        lenisRef.current?.start();
         if (lenisRef.current) {
           lenisRef.current.scrollTo(hash, { duration: 0.65 });
         } else {
           document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' });
+        }
+        window.setTimeout(() => ScrollTrigger.refresh(), 120);
+        return;
+      }
+
+      // Already on the target route without an open product detail view: scroll smoothly to top
+      if (!isHashTarget && !selectedProduct && parseRoute(target) === currentRoute) {
+        onMidpointExtra?.();
+        lenisRef.current?.start();
+        if (lenisRef.current) {
+          lenisRef.current.scrollTo(0, { duration: 0.45 });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         }
         return;
       }
@@ -144,6 +187,7 @@ const AppShell: React.FC = () => {
         () => {
           onMidpointExtra?.();
           clearSelectedProductImmediate();
+          lenisRef.current?.start();
 
           if (isHashTarget) {
             setCurrentRoute('/');
@@ -168,7 +212,7 @@ const AppShell: React.FC = () => {
               lenisRef.current?.scrollTo(0, { immediate: true });
               window.scrollTo(0, 0);
               ScrollTrigger.refresh();
-              setTimeout(() => ScrollTrigger.refresh(), 100);
+              window.setTimeout(() => ScrollTrigger.refresh(), 100);
             });
           }
         },

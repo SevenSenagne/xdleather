@@ -68,6 +68,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
             start: 'top bottom',
             end: 'bottom bottom',
             scrub: true,
+            fastScrollEnd: true,
             invalidateOnRefresh: true,
           },
         }
@@ -311,9 +312,9 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
         </div>
 
         {/* Bottom 4-Column Legal & Owner Portal Strip */}
-        <div className="font-questrial mt-5 grid grid-cols-2 items-center gap-3 text-[11px] text-white/60 sm:grid-cols-4">
+        <div className="font-questrial mt-5 grid grid-cols-1 items-center gap-2.5 text-center text-[11px] text-white/60 sm:grid-cols-2 sm:gap-3 sm:text-left lg:grid-cols-4">
           <span>All rights reserved © XD Leather Accessories {new Date().getFullYear()}</span>
-          <div className="text-right sm:text-center">
+          <div className="sm:text-right lg:text-center">
             <button
               type="button"
               onClick={() => setLegalTab('copyright')}
@@ -322,7 +323,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
               Copyright Policy
             </button>
           </div>
-          <div className="sm:text-center">
+          <div className="lg:text-center">
             <button
               type="button"
               onClick={() => setLegalTab('privacy')}
@@ -331,7 +332,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
               Privacy & Terms
             </button>
           </div>
-          <div className="text-right">
+          <div className="sm:text-right">
             <button
               type="button"
               onClick={() => onNavigate('/admin')}
