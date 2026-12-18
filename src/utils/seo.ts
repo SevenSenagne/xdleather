@@ -111,7 +111,7 @@ function buildLocalBusinessSchema(origin: string) {
     aggregateRating: {
       '@type': 'AggregateRating',
       ratingValue: '4.9',
-      reviewCount: '48',
+      reviewCount: '15',
     },
   };
 }

@@ -1,15 +1,13 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
 import { HeroSection } from '../components/HeroSection';
 import { BundlesSection } from '../components/BundlesSection';
+import { RecentReviewsSection } from '../components/RecentReviewsSection';
 import { ClientFavoriteSection } from '../components/ClientFavoriteSection';
 import { SiteFooter } from '../components/SiteFooter';
-import type { PageRoute } from '../types/routes';
 
 interface HomePageProps {
   loaderDone: boolean;
   onScrollTo: (target: string) => void;
-  onNavigate: (route: PageRoute) => void;
 }
 
 const STORYBRAND_STEPS = [
@@ -30,46 +28,14 @@ const STORYBRAND_STEPS = [
   },
 ];
 
-const PAGE_DIRECTORY: { title: string; summary: string; route: PageRoute }[] = [
-  {
-    title: 'Shop the Atelier',
-    summary: 'Signature bags, duffles, cardholders, and curated sets.',
-    route: '/shop',
-  },
-  {
-    title: 'The Craft',
-    summary: 'Ethical hides, hand-cut panels, and solid brass.',
-    route: '/craft',
-  },
-  {
-    title: 'The Maker',
-    summary: 'Meet Xolelwa Dwadwa at 10 Van Beek Street.',
-    route: '/maker',
-  },
-  {
-    title: 'Bespoke',
-    summary: 'Custom blind debossing, hide colors, and gifting.',
-    route: '/bespoke',
-  },
-  {
-    title: 'Client Stories',
-    summary: 'Real journeys from repeat collectors across South Africa.',
-    route: '/stories',
-  },
-];
-
-export const HomePage: React.FC<HomePageProps> = ({
-  loaderDone,
-  onScrollTo,
-  onNavigate,
-}) => {
+export const HomePage: React.FC<HomePageProps> = ({ loaderDone, onScrollTo }) => {
   return (
     <>
       <HeroSection loaderDone={loaderDone} onScrollTo={onScrollTo} />
       <BundlesSection />
 
-      {/* StoryBrand 3-Step Plan & Multi-Page Directory */}
-      <section className="bg-white px-[4.5vw] py-20 text-[#0A0A0A] sm:py-28">
+      {/* StoryBrand 3-Step Plan */}
+      <section className="bg-white px-[4.5vw] pt-20 pb-14 text-[#0A0A0A] sm:pt-24 sm:pb-16">
         <div className="mx-auto max-w-7xl">
           <div className="grid grid-cols-1 items-end gap-8 border-b border-[#ECEFEB] pb-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
@@ -84,7 +50,6 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
           </div>
 
-          {/* 3-Step Plan */}
           <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
             {STORYBRAND_STEPS.map((item) => (
               <div key={item.step} className="border border-[#ECEFEB] bg-white p-8">
@@ -98,49 +63,11 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
             ))}
           </div>
-
-          {/* Explore Every Individual Page */}
-          <div className="mt-20 border-t border-[#ECEFEB] pt-14">
-            <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <h3 className="font-cinzel text-3xl font-medium text-[#0A0A0A] sm:text-4xl">
-                Explore Our Pages
-              </h3>
-              <button
-                type="button"
-                onClick={() => onNavigate('/shop')}
-                className="font-questrial inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#BC0A0F] px-6 py-3 text-xs tracking-[0.16em] text-white uppercase transition hover:bg-[#96080C]"
-              >
-                <span>Shop All Pieces</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </button>
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-              {PAGE_DIRECTORY.map((item) => (
-                <button
-                  key={item.route}
-                  type="button"
-                  onClick={() => onNavigate(item.route)}
-                  className="group flex cursor-pointer flex-col justify-between border border-[#ECEFEB] bg-white p-6 text-left transition hover:-translate-y-1 hover:border-[#0A0A0A] hover:shadow-md"
-                >
-                  <div>
-                    <h4 className="font-cinzel text-lg font-medium text-[#0A0A0A] group-hover:text-[#BC0A0F]">
-                      {item.title}
-                    </h4>
-                    <p className="font-questrial mt-2 text-xs leading-relaxed text-[#555]">
-                      {item.summary}
-                    </p>
-                  </div>
-                  <span className="font-questrial mt-6 inline-flex items-center gap-1.5 text-[11px] tracking-[0.16em] text-[#0A0A0A] uppercase">
-                    <span>Open Page</span>
-                    <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
+
+      {/* Casa Momo-Inspired GBP Recent Reviews Marquee & Draggable Horizontal Strip */}
+      <RecentReviewsSection />
 
       <ClientFavoriteSection />
       <SiteFooter onNavigate={(target) => onScrollTo(target)} />

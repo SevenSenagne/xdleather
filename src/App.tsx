@@ -215,7 +215,6 @@ const AppShell: React.FC = () => {
           <HomePage
             loaderDone={loaderDone}
             onScrollTo={(target) => handleNavigate(target)}
-            onNavigate={(r) => handleNavigate(r)}
           />
         );
     }
